@@ -69,7 +69,7 @@ public class TraderMob extends ModNeutralMob implements Merchant {
                 List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, aabb, e -> e != this && e.isAlive());
                 for (LivingEntity entity : entities) {
                     if (entity.getHealth() < entity.getMaxHealth()) {
-                        entity.heal(4.0F);                         // 恢复 1 点生命（半颗心）
+                        entity.heal(4.0F);
                     }
                 }
             }

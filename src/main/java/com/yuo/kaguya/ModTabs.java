@@ -19,7 +19,7 @@ public class ModTabs {
 			.displayItems((parameters, output) -> {
 				for (RegistryObject<Item> entry : ModItems.ITEMS.getEntries()) {
 					Item item = entry.get();
-					if (item instanceof KaguyaMaterialItem || item instanceof KaguyaFood || item instanceof BlockItem || item instanceof DanmakuShotItem){
+					if (item instanceof KaguyaMaterialItem || item instanceof KaguyaFood || item instanceof BlockItem || item instanceof DanmakuShotItem || item instanceof ModSpawnEgg){
 						output.accept(new ItemStack(item));
 					}
 				}
@@ -31,7 +31,7 @@ public class ModTabs {
 			.displayItems((parameters, output) -> {
 				for (RegistryObject<Item> entry : ModItems.ITEMS.getEntries()) {
 					Item item = entry.get();
-					if (!(item instanceof KaguyaMaterialItem || item instanceof KaguyaFood || item instanceof BlockItem || item instanceof DanmakuShotItem)){
+					if (!(item instanceof KaguyaMaterialItem || item instanceof KaguyaFood || item instanceof BlockItem || item instanceof DanmakuShotItem || item instanceof ModSpawnEgg)){
 						if (item == ModItems.fireRatBobe.get()){
 							ItemStack stack = new ItemStack(item);
 							stack.enchant(Enchantments.FIRE_PROTECTION, 10);

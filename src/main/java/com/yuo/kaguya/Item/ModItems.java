@@ -2,6 +2,7 @@ package com.yuo.kaguya.Item;
 
 import com.yuo.kaguya.Block.ModBlocks;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuType;
+import com.yuo.kaguya.Entity.ModEntityTypes;
 import com.yuo.kaguya.Item.Armor.FireRatRobe;
 import com.yuo.kaguya.Item.Armor.KappaHelmet;
 import com.yuo.kaguya.Item.Armor.MarisaHelmet;
@@ -69,6 +70,25 @@ public class ModItems {
 	public static RegistryObject<Item> bloodOnmyoudama = ITEMS.register("blood_onmyoudama", YinYangOrb::new);
 	public static RegistryObject<Item> magicBroom = ITEMS.register("magic_broom", MagicBroom::new);
 	public static RegistryObject<Item> uchidenoKoduchi = ITEMS.register("uchideno_koduchi", WanbaoHammer::new);
+
+	// 灵梦：红白巫女 —— 主体红、点缀白
+	public static RegistryObject<Item> hakureiReimu = ITEMS.register("hakurei_reimu", () ->
+			new ModSpawnEgg(ModEntityTypes.HAKUREI_REIMU, 0xE32F2F, 0xFFFFFF));
+	// 魔理沙：黑白魔女 —— 主体黑、点缀金（金发）
+	public static RegistryObject<Item> kirisameMarisa = ITEMS.register("kirisame_marisa", () ->
+			new ModSpawnEgg(ModEntityTypes.KIRISAME_MARISA, 0x1C1C1C, 0xFFD700));
+	// 露米娅：黑暗妖怪 —— 主体黑、点缀红（缎带）
+	public static RegistryObject<Item> rumia = ITEMS.register("rumia", () ->
+			new ModSpawnEgg(ModEntityTypes.RUMIA, 0x1C1C1C, 0xCC0000));
+	// 琪露诺：冰之妖精 —— 主体冰蓝、点缀浅白蓝
+	public static RegistryObject<Item> cirno = ITEMS.register("cirno", () ->
+			new ModSpawnEgg(ModEntityTypes.CIRNO, 0x00BFFF, 0xE0F7FF));
+	// 早苗：风祝巫女 —— 主体绿、点缀白
+	public static RegistryObject<Item> kochiyaSanae = ITEMS.register("kochiya_sanae", () ->
+			new ModSpawnEgg(ModEntityTypes.KOCHIYA_SANAE, 0x00CC44, 0xFFFFFF));
+	// 森近霖之助：半妖商人 —— 主体棕、点缀米灰
+	public static RegistryObject<Item> morichikaRinnosuke = ITEMS.register("morichika_rinnosuke", () ->
+			new ModSpawnEgg(ModEntityTypes.MORICHIKA_RINNOSUKE, 0x8B4513, 0xD3D3D3));
 
 	//盔甲
 	public static RegistryObject<Item> fireRatBobe = ITEMS.register("fire_rat_bobe", FireRatRobe::new);

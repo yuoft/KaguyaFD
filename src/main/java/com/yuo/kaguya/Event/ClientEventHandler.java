@@ -7,6 +7,7 @@ import com.yuo.kaguya.Entity.ModEntityTypes;
 import com.yuo.kaguya.Item.ModColorItemUtils;
 import com.yuo.kaguya.Item.ModItems;
 import com.yuo.kaguya.Item.DanmakuShotItem;
+import com.yuo.kaguya.Item.ModSpawnEgg;
 import com.yuo.kaguya.Item.Prpo.GapFoldingUmbrella;
 import com.yuo.kaguya.Item.Prpo.SukimaGap;
 import com.yuo.kaguya.Item.Weapon.SilverKnife;
@@ -77,7 +78,15 @@ public class ClientEventHandler {
                 event.getItemColors().register(DanmakuShotItem::getColor, item);
             }else if (item instanceof GapFoldingUmbrella || item instanceof SukimaGap || item instanceof SilverKnife){
                 event.getItemColors().register(ModColorItemUtils::getColor, item);
-            }
+            }else if (item instanceof ModSpawnEgg)
+                event.register((stack, tintIndex) ->
+                                ((ModSpawnEgg) stack.getItem()).getColor(stack, tintIndex),
+                        ModItems.hakureiReimu.get(),
+                        ModItems.kirisameMarisa.get(),
+                        ModItems.rumia.get(),
+                        ModItems.cirno.get(),
+                        ModItems.kochiyaSanae.get(),
+                        ModItems.morichikaRinnosuke.get());
         }
     }
 

@@ -93,6 +93,13 @@
 	"item.kaguya.middle_laser": "激光",
 	"item.kaguya.short_laser": "短激光",
 
+	"item.kaguya.hakurei_reimu": "博丽灵梦刷怪蛋",
+	"item.kaguya.kirisame_marisa": "雾雨魔理沙刷怪蛋",
+	"item.kaguya.rumia": "露米娅刷怪蛋",
+	"item.kaguya.cirno": "琪露诺刷怪蛋",
+	"item.kaguya.kochiya_sanae": "东风谷早苗刷怪蛋",
+	"item.kaguya.morichika_rinnosuke": "森近霖之助刷怪蛋",
+
 	"block.kaguya.danmaku_craft": "弹幕工作台",
 
 	"entity.kaguya.danmaku": "弹幕",

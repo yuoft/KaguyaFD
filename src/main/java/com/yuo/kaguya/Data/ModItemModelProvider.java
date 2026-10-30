@@ -1,9 +1,6 @@
 package com.yuo.kaguya.Data;
 
-import com.yuo.kaguya.Item.DanmakuShotItem;
-import com.yuo.kaguya.Item.KaguyaMaterialItem;
-import com.yuo.kaguya.Item.ModItems;
-import com.yuo.kaguya.Item.ModNoDataGenItem;
+import com.yuo.kaguya.Item.*;
 import com.yuo.kaguya.Item.Prpo.StoneBowl;
 import com.yuo.kaguya.KaguyaUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,6 +36,8 @@ public class ModItemModelProvider extends ItemModelProvider {
                 else this.weaponItemModel(getRes(item));
             }else if (item instanceof KaguyaMaterialItem){
                 this.materialItemModel(getRes(item));
+            }else if (item instanceof ModSpawnEgg){
+                this.spawnEgg0(getRes(item));
             }else this.basicItem(item);
         }
 
@@ -46,6 +45,16 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     public ResourceLocation getRes(Item item){
         return Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item));
+    }
+    public void spawnEgg0(ResourceLocation item){
+        this.getBuilder(item.toString())
+                .parent(new ModelFile.UncheckedModelFile("item/template_spawn_egg"));
+    }
+
+    public void spawnEgg(ResourceLocation item){
+        this.getBuilder(item.toString()).parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", KaguyaUtils.def("item/spawn_egg"))
+                .texture("layer1", KaguyaUtils.def("item/spawn_egg_overlay"));
     }
 
     public void shotItemModel(ResourceLocation item){

@@ -39,6 +39,7 @@ public class DanmakuShotItem extends Item {
         CompoundTag tag = new CompoundTag();
         tag.putString(NBT_DANMAKU_COLOR, danmakuColor.getName());
         tag.putFloat(NBT_DANMAKU_DAMAGE, danmakuType.getDamage());
+        stack.setTag(tag);
         return stack;
     }
 

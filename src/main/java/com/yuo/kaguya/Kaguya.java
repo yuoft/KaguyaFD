@@ -40,6 +40,7 @@ public class Kaguya {
     }
 
     /*
+    刷怪蛋
     个性化怪物设计。
     boss战。
     特定结构生成？

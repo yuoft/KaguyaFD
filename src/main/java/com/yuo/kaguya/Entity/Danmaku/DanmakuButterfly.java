@@ -14,12 +14,14 @@ public class DanmakuButterfly extends DanmakuBase {
         this.danmakuType = DanmakuType.BUTTER_FLY;
     }
 
-    public DanmakuButterfly(Level level, LivingEntity living, DanmakuColor danmakuColor) {
+    public DanmakuButterfly(Level level, LivingEntity living, DanmakuColor danmakuColor, DanmakuElementType elementType) {
         super(TYPE, level, living);
         this.danmakuType = DanmakuType.BUTTER_FLY;
         this.danmakuColor = danmakuColor;
+        this.elementType = elementType;
         this.setDanmakuType(this.danmakuType);
         this.setColor(this.danmakuColor);
+        this.setElementType(this.elementType);
         this.setGravityVelocity(0);
         this.setMaxTicksExisted(MAX_TICKS_EXISTED);
     }

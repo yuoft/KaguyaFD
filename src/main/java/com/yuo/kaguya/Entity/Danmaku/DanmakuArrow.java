@@ -14,12 +14,14 @@ public class DanmakuArrow extends DanmakuBase {
         this.danmakuType = DanmakuType.ARROW_SHOT;
     }
 
-    public DanmakuArrow(Level level, LivingEntity living, DanmakuColor danmakuColor) {
+    public DanmakuArrow(Level level, LivingEntity living, DanmakuColor danmakuColor, DanmakuElementType elementType) {
         super(TYPE, level, living);
         this.danmakuType = DanmakuType.ARROW_SHOT;
         this.danmakuColor = danmakuColor;
+        this.elementType = elementType;
         this.setDanmakuType(this.danmakuType);
         this.setColor(this.danmakuColor);
+        this.setElementType(this.elementType);
         this.setGravityVelocity(0);
     }
 

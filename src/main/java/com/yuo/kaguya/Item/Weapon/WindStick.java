@@ -1,6 +1,7 @@
 package com.yuo.kaguya.Item.Weapon;
 
 import com.yuo.kaguya.Entity.Danmaku.DanmakuColor;
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.Item.KaguyaWeapon;
 import com.yuo.kaguya.KaguyaUtils;
@@ -30,7 +31,7 @@ public class WindStick extends KaguyaWeapon {
         if (player.isShiftKeyDown()) {
             int exp = player.experienceLevel;
             float damage = (float) Math.floor((exp + 2) / 5f);
-            DanmakuShootHelper.shootDanmakuWind(level, player, 0.25f, 0.1f, DanmakuColor.GRAY, damage);
+            DanmakuShootHelper.shootDanmakuWind(level, player, 0.25f, 0.1f, DanmakuColor.GRAY, DanmakuElementType.random(level.random), damage);
         } else {
             player.startUsingItem(hand);
         }

@@ -1,6 +1,7 @@
 package com.yuo.kaguya.Item.Prpo;
 
 import com.yuo.kaguya.Entity.Danmaku.DanmakuColor;
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.Item.KaguyaPrpo;
 import net.minecraft.sounds.SoundEvents;
@@ -22,7 +23,7 @@ public class TenguFan extends KaguyaPrpo {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide()) {
-            DanmakuShootHelper.shootDanmakuWindPush(level, player, 0.35f, 0.1f, DanmakuColor.ORANGE, 1.0f);
+            DanmakuShootHelper.shootDanmakuWindPush(level, player, 0.35f, 0.1f, DanmakuColor.ORANGE, DanmakuElementType.random(level.random), 1.0f);
             player.getCooldowns().addCooldown(this, 20);
             player.playSound(SoundEvents.ENCHANTMENT_TABLE_USE);
 

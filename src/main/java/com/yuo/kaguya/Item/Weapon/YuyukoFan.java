@@ -1,6 +1,7 @@
 package com.yuo.kaguya.Item.Weapon;
 
 import com.yuo.kaguya.Entity.Danmaku.DanmakuColor;
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.Item.KaguyaWeapon;
 import net.minecraft.world.InteractionHand;
@@ -20,7 +21,7 @@ public class YuyukoFan extends KaguyaWeapon {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        DanmakuShootHelper.shootFanShapedDanmakuFly(level, player, 11, DanmakuColor.random(level.random));
+        DanmakuShootHelper.shootFanShapedDanmakuFly(level, player, 11, DanmakuColor.random(level.random), DanmakuElementType.random(level.random));
         player.getCooldowns().addCooldown(this, 10);
         return super.use(level, player, hand);
     }

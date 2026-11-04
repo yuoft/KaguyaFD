@@ -1,6 +1,7 @@
 package com.yuo.kaguya.Item.Weapon;
 
 import com.yuo.kaguya.Entity.Danmaku.DanmakuColor;
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuType;
 import com.yuo.kaguya.Item.KaguyaWeapon;
@@ -35,7 +36,7 @@ public class YuukaParasol extends KaguyaWeapon implements ModNoDataGenItem {
             }else tag.putBoolean(NBT_OPEN, true);
             return InteractionResultHolder.success(stack);
         }else {
-            DanmakuShootHelper.shootDanmakuFlower(level, player, DanmakuShootHelper.VAL_DEF / 2, DanmakuShootHelper.INA_DEF, DanmakuColor.random(random), DanmakuType.random(random));
+            DanmakuShootHelper.shootDanmakuFlower(level, player, DanmakuShootHelper.VAL_DEF / 2, DanmakuShootHelper.INA_DEF, DanmakuColor.random(random), DanmakuType.random(random), DanmakuElementType.random(level.random));
         }
         return super.use(level, player, hand);
     }

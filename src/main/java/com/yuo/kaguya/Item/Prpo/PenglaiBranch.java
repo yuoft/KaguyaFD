@@ -1,5 +1,6 @@
 package com.yuo.kaguya.Item.Prpo;
 
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuType;
 import com.yuo.kaguya.Item.KaguyaPrpo;
@@ -21,12 +22,12 @@ public class PenglaiBranch extends KaguyaPrpo {
         if (player.isCrouching()){
             if (flag){
                 DanmakuShootHelper.shootRandomXZCircleDanmaku(level, player, 20);
-            }else DanmakuShootHelper.shootXZCircleDanmaku(level, player, 20, DanmakuShootHelper.VAL_DEF, DanmakuShootHelper.INA_DEF, DanmakuType.random(random));
+            }else DanmakuShootHelper.shootXZCircleDanmaku(level, player, 20, DanmakuShootHelper.VAL_DEF, DanmakuShootHelper.INA_DEF, DanmakuType.random(random), DanmakuElementType.random(level.random));
             player.getCooldowns().addCooldown(this, 20);
         }else {
             if (flag){
                 DanmakuShootHelper.shootRandomConeDanmaku(level, player, 10, 20f);
-            }else DanmakuShootHelper.shootConeDanmaku(level, player, 10, 20f, DanmakuShootHelper.VAL_DEF, DanmakuShootHelper.INA_DEF, DanmakuType.random(random));
+            }else DanmakuShootHelper.shootConeDanmaku(level, player, 10, 20f, DanmakuShootHelper.VAL_DEF, DanmakuShootHelper.INA_DEF, DanmakuType.random(random), DanmakuElementType.random(level.random));
             player.getCooldowns().addCooldown(this, 5);
         }
         return super.use(level, player, hand);

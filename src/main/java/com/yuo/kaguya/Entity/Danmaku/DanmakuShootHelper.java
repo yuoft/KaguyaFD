@@ -39,15 +39,15 @@ public class DanmakuShootHelper {
      * @param type 类型
      * @param damage 弹幕真实伤害
      */
-    public static void shootDanmaku(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuType type, float damage){
-        DanmakuBase shot = new DanmakuBase(level, living, type, color);
+    public static void shootDanmaku(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuType type, DanmakuElementType elementType, float damage){
+        DanmakuBase shot = new DanmakuBase(level, living, type, color, elementType);
         shot.setDamage(damage);
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         addEntityAndSound(level, living, shot);
     }
 
-    public static void shootDanmaku(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuType type){
-        DanmakuBase shot = new DanmakuBase(level, living, type, color);
+    public static void shootDanmaku(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuType type, DanmakuElementType elementType){
+        DanmakuBase shot = new DanmakuBase(level, living, type, color, elementType);
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         addEntityAndSound(level, living, shot);
     }
@@ -55,8 +55,8 @@ public class DanmakuShootHelper {
     /**
      * 怪物弹幕
      */
-    public static void shootDanmakuMobBase(Level level, LivingEntity living, LivingEntity target, float base, DanmakuColor color, DanmakuType type){
-        DanmakuBase shot = new DanmakuBase(level, living, type, color);
+    public static void shootDanmakuMobBase(Level level, LivingEntity living, LivingEntity target, float base, DanmakuColor color, DanmakuType type, DanmakuElementType elementType){
+        DanmakuBase shot = new DanmakuBase(level, living, type, color, elementType);
         shot.setDamage(shot.getDamage() * base);
         mobToPlayer(level, target, living, shot, VAL_DEF / 4);
     }
@@ -113,8 +113,8 @@ public class DanmakuShootHelper {
     /**
      * 发射落地生成花的弹幕--圆形
      */
-    public static void shootDanmakuFlower(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuType type){
-        DanmakuBase shot = new DanmakuBase(level, living, type, color);
+    public static void shootDanmakuFlower(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuType type, DanmakuElementType elementType){
+        DanmakuBase shot = new DanmakuBase(level, living, type, color, elementType);
         shot.setSpawnFlower(true);
         shot.setGravityVelocity(0.01f);
         shot.setColor(color);
@@ -125,13 +125,13 @@ public class DanmakuShootHelper {
     /**
      * 发射重力弹幕--圆形（垂直三连发）
      */
-    public static void shootDanmakuGravity(Level level, LivingEntity living, float vel, float ina, DanmakuType type) {
+    public static void shootDanmakuGravity(Level level, LivingEntity living, float vel, float ina, DanmakuType type, DanmakuElementType elementType) {
         float yaw = living.getYRot();
         float basePitch = living.getXRot();
         float angleOffset = 10.0f; // 垂直间隔角度
 
         for (int i = -1; i <= 1; i++) {
-            DanmakuBase shot = new DanmakuBase(level, living, type, DanmakuColor.BLUE);
+            DanmakuBase shot = new DanmakuBase(level, living, type, DanmakuColor.BLUE, elementType);
             shot.setGravityVelocity(0.01f);
             shot.setColor(DanmakuColor.BLUE);
             float pitch = basePitch + i * angleOffset;
@@ -147,15 +147,15 @@ public class DanmakuShootHelper {
      * @param ina 误差
      * @param color 颜色
      */
-    public static void shootDanmakuFly(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, float damage){
-        DanmakuButterfly shot = new DanmakuButterfly(level, living, color);
+    public static void shootDanmakuFly(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuElementType elementType, float damage){
+        DanmakuButterfly shot = new DanmakuButterfly(level, living, color, elementType);
         shot.setDamage(damage);
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         addEntityAndSound(level, living, shot);
     }
 
-    public static void shootDanmakuFly(Level level, LivingEntity living, float vel, float ina, DanmakuColor color){
-        DanmakuButterfly shot = new DanmakuButterfly(level, living, color);
+    public static void shootDanmakuFly(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuElementType elementType){
+        DanmakuButterfly shot = new DanmakuButterfly(level, living, color, elementType);
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         addEntityAndSound(level, living, shot);
     }
@@ -167,16 +167,16 @@ public class DanmakuShootHelper {
      * @param ina 误差
      * @param color 颜色
      */
-    public static void shootDanmakuArrow(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, float damage){
-        DanmakuArrow shot = new DanmakuArrow(level, living, color);
+    public static void shootDanmakuArrow(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuElementType elementType, float damage){
+        DanmakuArrow shot = new DanmakuArrow(level, living, color, elementType);
         shot.setDamage(damage);
         shot.setDeltaMovement(living.getViewVector(1.0F));
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         addEntityAndSound(level, living, shot);
     }
 
-    public static void shootDanmakuArrow(Level level, LivingEntity living, float vel, float ina, DanmakuColor color){
-        DanmakuArrow shot = new DanmakuArrow(level, living, color);
+    public static void shootDanmakuArrow(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuElementType elementType){
+        DanmakuArrow shot = new DanmakuArrow(level, living, color, elementType);
         shot.setDeltaMovement(living.getViewVector(1.0F));
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         addEntityAndSound(level, living, shot);
@@ -189,8 +189,8 @@ public class DanmakuShootHelper {
      * @param ina 误差
      * @param color 颜色
      */
-    public static void shootDanmakuWind(Level level, LivingEntity living, float vel, float ina, DanmakuColor color){
-        DanmakuWind shot = new DanmakuWind(level, living, color);
+    public static void shootDanmakuWind(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuElementType elementType){
+        DanmakuWind shot = new DanmakuWind(level, living, color, elementType);
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         addEntityAndSound(level, living, shot);
     }
@@ -203,8 +203,8 @@ public class DanmakuShootHelper {
      * @param color 颜色
      * @param damage 攻击伤害
      */
-    public static void shootDanmakuWind(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, float damage){
-        DanmakuWind shot = new DanmakuWind(level, living, color);
+    public static void shootDanmakuWind(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuElementType elementType, float damage){
+        DanmakuWind shot = new DanmakuWind(level, living, color, elementType);
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         shot.setDamage(damage);
         addEntityAndSound(level, living, shot);
@@ -213,8 +213,8 @@ public class DanmakuShootHelper {
     /**
      * 发射大击退弹幕--旋风
      */
-    public static void shootDanmakuWindPush(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, float damage){
-        DanmakuWind shot = new DanmakuWind(level, living, color);
+    public static void shootDanmakuWindPush(Level level, LivingEntity living, float vel, float ina, DanmakuColor color, DanmakuElementType elementType, float damage){
+        DanmakuWind shot = new DanmakuWind(level, living, color, elementType);
         shot.shootFromRotation(living, living.getXRot(), living.getYRot(), ZERO, vel, ina);
         shot.setDamage(damage);
         shot.setPull(true);
@@ -316,12 +316,13 @@ public class DanmakuShootHelper {
         RandomSource random = level.getRandom();
         int i = Mth.randomBetweenInclusive(random, 0, 3);
         DanmakuColor danmakuColor = DanmakuColor.random(random);
+        DanmakuElementType elementType = DanmakuElementType.random(random);
         if (i == 0) {
-            shootDanmakuFly(level, living, VAL_DEF / 4, INA_DEF, danmakuColor);
+            shootDanmakuFly(level, living, VAL_DEF / 4, INA_DEF, danmakuColor, elementType);
         }else if (i == 1) {
-            shootDanmakuArrow(level, living, VAL_DEF, INA_DEF, danmakuColor);
+            shootDanmakuArrow(level, living, VAL_DEF, INA_DEF, danmakuColor, elementType);
         }else if (i == 2) {
-            shootDanmakuWind(level, living, VAL_DEF / 2, INA_DEF, danmakuColor);
+            shootDanmakuWind(level, living, VAL_DEF / 2, INA_DEF, danmakuColor, elementType);
         }else {
             shootDanmakuLaser(level,living, VAL_DEF, INA_DEF, getRandomLaserType(random), danmakuColor);
         }
@@ -334,15 +335,16 @@ public class DanmakuShootHelper {
         RandomSource random = level.getRandom();
         int i = Mth.randomBetweenInclusive(random, 0, 3);
         DanmakuColor danmakuColor = DanmakuColor.random(random);
+        DanmakuElementType elementType = DanmakuElementType.random(random);
         for(int n = 0; n < size; n++){
             if (i == 0) {
-                DanmakuButterfly butterfly = new DanmakuButterfly(level, living, danmakuColor);
+                DanmakuButterfly butterfly = new DanmakuButterfly(level, living, danmakuColor, elementType);
                 shootFanShapedDanmakuOne(level, living, butterfly, VAL_DEF / 4, getFanShapedAngle(n, size));
             }else if (i == 1) {
-                DanmakuArrow arrow = new DanmakuArrow(level, living, danmakuColor);
+                DanmakuArrow arrow = new DanmakuArrow(level, living, danmakuColor, elementType);
                 shootFanShapedDanmakuOne(level, living, arrow, VAL_DEF, getFanShapedAngle(n, size));
             }else if (i == 2) {
-                DanmakuWind wind = new DanmakuWind(level, living, danmakuColor);
+                DanmakuWind wind = new DanmakuWind(level, living, danmakuColor, elementType);
                 shootFanShapedDanmakuOne(level, living, wind, VAL_DEF / 2, getFanShapedAngle(n, size));
             }else {
                 DanmakuLaser laser = new DanmakuLaser(level, living, getRandomLaserType(random), danmakuColor);
@@ -371,10 +373,10 @@ public class DanmakuShootHelper {
      * 水平扇形发射弹幕-- 圆形
      * @param size 数量
      */
-    public static void shootFanShapedDanmaku(Level level, LivingEntity living, int size, DanmakuType type, DanmakuColor color){
+    public static void shootFanShapedDanmaku(Level level, LivingEntity living, int size, DanmakuType type, DanmakuColor color, DanmakuElementType elementType){
         size = getTrueCount(size);
         for(int i = 0; i < size; i++){
-            DanmakuBase shot = new DanmakuBase(level, living, type, color);
+            DanmakuBase shot = new DanmakuBase(level, living, type, color, elementType);
             shootFanShapedDanmakuOne(level, living, shot, VAL_DEF, getFanShapedAngle(i, size));
         }
     }
@@ -383,10 +385,10 @@ public class DanmakuShootHelper {
      * 水平扇形发射弹幕-- 蝶形
      * @param size 数量
      */
-    public static void shootFanShapedDanmakuFly(Level level, LivingEntity living, int size, DanmakuColor color){
+    public static void shootFanShapedDanmakuFly(Level level, LivingEntity living, int size, DanmakuColor color, DanmakuElementType elementType){
         size = getTrueCount(size);
         for(int i = 0; i < size; i++){
-            DanmakuButterfly shot = new DanmakuButterfly(level, living, color);
+            DanmakuButterfly shot = new DanmakuButterfly(level, living, color, elementType);
             shootFanShapedDanmakuOne(level, living, shot, VAL_DEF / 4, getFanShapedAngle(i, size));
         }
     }
@@ -410,13 +412,14 @@ public class DanmakuShootHelper {
     public static void shootRandomXZCircleDanmaku(Level level, LivingEntity living, int count){
         RandomSource random = level.getRandom();
         int i = Mth.randomBetweenInclusive(random, 0, 3);
+        DanmakuElementType elementType = DanmakuElementType.random(random);
 
         if (i == 0) {
-            shootXZCircleDanmakuFly(level, living, count,VAL_DEF / 4, INA_DEF);
+            shootXZCircleDanmakuFly(level, living, elementType, count,VAL_DEF / 4, INA_DEF);
         }else if (i == 1) {
-            shootXZCircleDanmakuArrow(level, living, count, VAL_DEF, INA_DEF);
+            shootXZCircleDanmakuArrow(level, living, elementType, count, VAL_DEF, INA_DEF);
         }else if (i == 2) {
-            shootXZCircleDanmakuWind(level, living, count, VAL_DEF / 2, INA_DEF);
+            shootXZCircleDanmakuWind(level, living, elementType, count, VAL_DEF / 2, INA_DEF);
         }else {
             shootXZCircleDanmakuLaser(level, living, count,VAL_DEF * 2, INA_DEF, getRandomLaserType(random));
         }
@@ -425,12 +428,12 @@ public class DanmakuShootHelper {
     /**
      * 水平圆环形弹幕（以玩家为中心向外发射）
      */
-    public static void shootXZCircleDanmaku(Level level, LivingEntity living, int count, float vel, float ina, DanmakuType type) {
+    public static void shootXZCircleDanmaku(Level level, LivingEntity living, int count, float vel, float ina, DanmakuType type, DanmakuElementType elementType) {
         count = getTrueCount(count);
         Vec3 origin = living.getEyePosition();
         for (int i = 0; i < count; i++) {
             Vec3 direction = getAngleVec3(i, count);
-            DanmakuBase danmaku = new DanmakuBase(level, living, type, DanmakuColor.random(level.random));
+            DanmakuBase danmaku = new DanmakuBase(level, living, type, DanmakuColor.random(level.random), elementType);
             danmaku.setPos(origin);
             danmaku.shoot(direction.x, direction.y, direction.z, vel, ina);
             addEntityAndSound(level, living, danmaku);
@@ -440,12 +443,12 @@ public class DanmakuShootHelper {
     /**
      * 水平圆环形弹幕--蝶形
      */
-    public static void shootXZCircleDanmakuFly(Level level, LivingEntity living, int count, float vel, float ina) {
+    public static void shootXZCircleDanmakuFly(Level level, LivingEntity living, DanmakuElementType elementType, int count, float vel, float ina) {
         count = getTrueCount(count);
         Vec3 origin = living.getEyePosition();
         for (int i = 0; i < count; i++) {
             Vec3 direction = getAngleVec3(i, count);
-            DanmakuButterfly butterfly = new DanmakuButterfly(level, living, DanmakuColor.random(level.random));
+            DanmakuButterfly butterfly = new DanmakuButterfly(level, living, DanmakuColor.random(level.random), elementType);
             butterfly.setPos(origin);
             butterfly.shoot(direction.x, direction.y, direction.z, vel, ina);
             addEntityAndSound(level, living, butterfly);
@@ -455,12 +458,12 @@ public class DanmakuShootHelper {
     /**
      * 水平圆环形弹幕--箭形
      */
-    public static void shootXZCircleDanmakuArrow(Level level, LivingEntity living, int count, float vel, float ina) {
+    public static void shootXZCircleDanmakuArrow(Level level, LivingEntity living, DanmakuElementType elementType, int count, float vel, float ina) {
         count = getTrueCount(count);
         Vec3 origin = living.getEyePosition();
         for (int i = 0; i < count; i++) {
             Vec3 direction = getAngleVec3(i, count);
-            DanmakuArrow arrow = new DanmakuArrow(level, living, DanmakuColor.random(level.random));
+            DanmakuArrow arrow = new DanmakuArrow(level, living, DanmakuColor.random(level.random), elementType);
             arrow.setPos(origin);
             arrow.shoot(direction.x, direction.y, direction.z, vel, ina);
             addEntityAndSound(level, living, arrow);
@@ -470,12 +473,12 @@ public class DanmakuShootHelper {
     /**
      * 水平圆环形弹幕--风弹
      */
-    public static void shootXZCircleDanmakuWind(Level level, LivingEntity living, int count, float vel, float ina) {
+    public static void shootXZCircleDanmakuWind(Level level, LivingEntity living, DanmakuElementType elementType, int count, float vel, float ina) {
         count = getTrueCount(count);
         Vec3 origin = living.getEyePosition();
         for (int i = 0; i < count; i++) {
             Vec3 direction = getAngleVec3(i, count);
-            DanmakuWind wind = new DanmakuWind(level, living, DanmakuColor.random(level.random));
+            DanmakuWind wind = new DanmakuWind(level, living, DanmakuColor.random(level.random), elementType);
             wind.setPos(origin);
             wind.shoot(direction.x, direction.y, direction.z, vel, ina);
             addEntityAndSound(level, living, wind);
@@ -513,13 +516,14 @@ public class DanmakuShootHelper {
     public static void shootRandomConeDanmaku(Level level, LivingEntity living, int count, float halfAngle){
         RandomSource random = level.getRandom();
         int i = Mth.randomBetweenInclusive(random, 0, 3);
+        DanmakuElementType elementType = DanmakuElementType.random(random);
 
         if (i == 0) {
-            shootConeDanmakuFly(level, living, count, halfAngle, VAL_DEF / 4, INA_DEF);
+            shootConeDanmakuFly(level, living, elementType, count, halfAngle, VAL_DEF / 4, INA_DEF);
         }else if (i == 1) {
-            shootConeDanmakuArrow(level, living, count, halfAngle, VAL_DEF, INA_DEF);
+            shootConeDanmakuArrow(level, living, elementType, count, halfAngle, VAL_DEF, INA_DEF);
         }else if (i == 2) {
-            shootConeDanmakuWind(level, living, count, halfAngle, VAL_DEF / 2, INA_DEF);
+            shootConeDanmakuWind(level, living, elementType, count, halfAngle, VAL_DEF / 2, INA_DEF);
         }else {
             shootConeDanmakuLaser(level, living, count, halfAngle, VAL_DEF * 2, INA_DEF, getRandomLaserType(random));
         }
@@ -531,12 +535,12 @@ public class DanmakuShootHelper {
      * @param count     弹幕数量
      * @param halfAngle 半锥角（度），如 30 表示最大偏离视线 30°
      */
-    public static void shootConeDanmaku(Level level, LivingEntity living, int count, float halfAngle, float vel, float ina, DanmakuType type) {
+    public static void shootConeDanmaku(Level level, LivingEntity living, int count, float halfAngle, float vel, float ina, DanmakuType type, DanmakuElementType elementType) {
         count = getTrueCount(count);
         RandomSource random = level.random;
         for (int i = 0; i < count; i++) {
             Vec3 dir = rotateDirection(level, living, halfAngle);
-            DanmakuBase danmakuBase = new DanmakuBase(level, living, type, DanmakuColor.random(random));
+            DanmakuBase danmakuBase = new DanmakuBase(level, living, type, DanmakuColor.random(random), elementType);
             danmakuBase.shoot(dir.x, dir.y, dir.z, vel, ina);
             addEntityAndSound(level, living, danmakuBase);
         }
@@ -545,12 +549,12 @@ public class DanmakuShootHelper {
     /**
      * 发射锥形弹幕--蝶形
      */
-    public static void shootConeDanmakuFly(Level level, LivingEntity living, int count, float halfAngle, float vel, float ina) {
+    public static void shootConeDanmakuFly(Level level, LivingEntity living, DanmakuElementType elementType, int count, float halfAngle, float vel, float ina) {
         count = getTrueCount(count);
         RandomSource random = level.random;
         for (int i = 0; i < count; i++) {
             Vec3 dir = rotateDirection(level, living, halfAngle);
-            DanmakuButterfly butterfly = new DanmakuButterfly(level, living, DanmakuColor.random(random));
+            DanmakuButterfly butterfly = new DanmakuButterfly(level, living, DanmakuColor.random(random), elementType);
             butterfly.shoot(dir.x, dir.y, dir.z, vel, ina);
             addEntityAndSound(level, living, butterfly);
         }
@@ -559,12 +563,12 @@ public class DanmakuShootHelper {
     /**
      * 发射锥形弹幕--箭形
      */
-    public static void shootConeDanmakuArrow(Level level, LivingEntity living, int count, float halfAngle, float vel, float ina) {
+    public static void shootConeDanmakuArrow(Level level, LivingEntity living, DanmakuElementType elementType, int count, float halfAngle, float vel, float ina) {
         count = getTrueCount(count);
         RandomSource random = level.random;
         for (int i = 0; i < count; i++) {
             Vec3 dir = rotateDirection(level, living, halfAngle);
-            DanmakuArrow arrow = new DanmakuArrow(level, living, DanmakuColor.random(random));
+            DanmakuArrow arrow = new DanmakuArrow(level, living, DanmakuColor.random(random), elementType);
             arrow.shoot(dir.x, dir.y, dir.z, vel, ina);
             addEntityAndSound(level, living, arrow);
         }
@@ -573,12 +577,12 @@ public class DanmakuShootHelper {
     /**
      * 发射锥形弹幕--风弹
      */
-    public static void shootConeDanmakuWind(Level level, LivingEntity living, int count, float halfAngle, float vel, float ina) {
+    public static void shootConeDanmakuWind(Level level, LivingEntity living, DanmakuElementType elementType, int count, float halfAngle, float vel, float ina) {
         count = getTrueCount(count);
         RandomSource random = level.random;
         for (int i = 0; i < count; i++) {
             Vec3 dir = rotateDirection(level, living, halfAngle);
-            DanmakuWind wind = new DanmakuWind(level, living, DanmakuColor.random(random));
+            DanmakuWind wind = new DanmakuWind(level, living, DanmakuColor.random(random), elementType);
             wind.shoot(dir.x, dir.y, dir.z, vel, ina);
             addEntityAndSound(level, living, wind);
         }
@@ -670,11 +674,11 @@ public class DanmakuShootHelper {
      * @param pos 圆心坐标
      * @param upward 是否向下发射
      */
-    public static void shootDanmakuHemisphere(Level level, LivingEntity living, int count, float vel, float ina, DanmakuColor color, DanmakuType type, BlockPos pos, boolean upward) {
+    public static void shootDanmakuHemisphere(Level level, LivingEntity living, int count, float vel, float ina, DanmakuColor color, DanmakuType type, DanmakuElementType elementType, BlockPos pos, boolean upward) {
         count = getTrueCount(count);
 
         for (int i = 0; i < count; i++) {
-            DanmakuBase danmaku = new DanmakuBase(level, living, type, color);
+            DanmakuBase danmaku = new DanmakuBase(level, living, type, color, elementType);
             shootDanmakuHemisphereOne(level, living, danmaku, vel, ina, pos, upward);
         }
     }
@@ -691,7 +695,7 @@ public class DanmakuShootHelper {
      * @param pos 圆心坐标
      * @param upward 是否向下发射
      */
-    public static void shootDanmakuHemisphereUniform(Level level, LivingEntity living, int count, float vel, float ina, DanmakuColor color, DanmakuType type, BlockPos pos, boolean upward) {
+    public static void shootDanmakuHemisphereUniform(Level level, LivingEntity living, int count, float vel, float ina, DanmakuColor color, DanmakuType type, DanmakuElementType elementType, BlockPos pos, boolean upward) {
         count = getTrueCount(count);
         Vec3 centerPos = new Vec3(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
 
@@ -701,7 +705,7 @@ public class DanmakuShootHelper {
             float pitch = angles[0];
             float yaw = angles[1];
 
-            DanmakuBase danmaku = new DanmakuBase(level, living, type, color);
+            DanmakuBase danmaku = new DanmakuBase(level, living, type, color, elementType);
             Vec3 direction = calculateDirectionFromAngles(pitch, yaw);
             danmaku.setPos(centerPos);
             danmaku.shoot(direction.x, direction.y, direction.z, vel, ina);

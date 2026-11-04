@@ -1,5 +1,6 @@
 package com.yuo.kaguya.Item.Prpo;
 
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuType;
 import com.yuo.kaguya.Item.KaguyaWeapon;
@@ -36,7 +37,7 @@ public class KappaWaterPistol extends KaguyaWeapon {
             ItemStack itemInHand = player.getItemInHand(hand);
 
             if (itemInHand.getDamageValue() <= 39){
-                DanmakuShootHelper.shootDanmakuGravity(level, player, 0.35f, 0.1f, DanmakuType.random(level.random));
+                DanmakuShootHelper.shootDanmakuGravity(level, player, 0.35f, 0.1f, DanmakuType.random(level.random), DanmakuElementType.random(level.random));
                 player.getCooldowns().addCooldown(this, 5);
                 player.playSound(SoundEvents.WATER_AMBIENT);
             }else player.displayClientMessage(Component.nullToEmpty("No Water!"), true);

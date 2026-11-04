@@ -45,6 +45,7 @@ public class DanmakuBase extends ThrowableProjectile {
     protected static final int DEF_MAX_TICKS_EXISTED = 200; //生命周期
     protected DanmakuType danmakuType;
     protected DanmakuColor danmakuColor;
+    protected DanmakuElementType elementType;
     protected boolean isDanmakuPierce; //是否在击中实体后销毁
     protected boolean isSpawnFlower; //是否在落在草地后生成花
     private boolean isDiffusionSpawned; //是否由扩散效果生成
@@ -56,24 +57,31 @@ public class DanmakuBase extends ThrowableProjectile {
     protected static final EntityDataAccessor<Integer> EXPAND = SynchedEntityData.defineId(DanmakuBase.class, EntityDataSerializers.INT); //弹幕大小
     protected static final EntityDataAccessor<Float> DAMAGE = SynchedEntityData.defineId(DanmakuBase.class, EntityDataSerializers.FLOAT); //弹幕攻击伤害
     protected static final EntityDataAccessor<Float> GRAVITY = SynchedEntityData.defineId(DanmakuBase.class, EntityDataSerializers.FLOAT); //重力
+    protected static final EntityDataAccessor<Integer> ELEMENT_TYPE = SynchedEntityData.defineId(DanmakuBase.class, EntityDataSerializers.INT); //弹幕元素
 
     public DanmakuBase(EntityType<? extends ThrowableProjectile> entityType, Level level) {
         super(entityType, level);
         if (danmakuType == null)
             this.danmakuType = DanmakuType.TINY_BALL;
+        if (elementType == null)
+            this.elementType = DanmakuElementType.NULL;
     }
 
     public DanmakuBase(EntityType<? extends ThrowableProjectile> entityType, Level level, LivingEntity living) {
         super(entityType, living, level);
         if (danmakuType == null)
             this.danmakuType = DanmakuType.TINY_BALL;
+        if (elementType == null)
+            this.elementType = DanmakuElementType.NULL;
     }
 
-    public DanmakuBase(Level level, LivingEntity living, DanmakuType danmakuType, DanmakuColor danmakuColor) {
+    public DanmakuBase(Level level, LivingEntity living, DanmakuType danmakuType, DanmakuColor danmakuColor, DanmakuElementType elementType) {
         this(TYPE, level, living);
         this.danmakuType = danmakuType;
         this.danmakuColor = danmakuColor;
+        this.elementType = elementType;
         this.setDanmakuType(this.danmakuType);
+        this.setElementType(this.elementType);
         MobEffectInstance effect = living.getEffect(ModEffects.expand.get());
         if (effect != null)
             this.setExpand(effect.getAmplifier() + 2);
@@ -143,6 +151,8 @@ public class DanmakuBase extends ThrowableProjectile {
                 BlockState flowerByColor = getFlowerByColor(color);
                 level.setBlockAndUpdate(above, flowerByColor);
                 this.discard();
+            }else { //点燃，冻结...
+
             }
         }
     }
@@ -217,6 +227,7 @@ public class DanmakuBase extends ThrowableProjectile {
         this.entityData.define(EXPAND, 1);
         this.entityData.define(DAMAGE, DanmakuType.TINY_BALL.getDamage());
         this.entityData.define(GRAVITY, 0f); //默认无重力
+        this.entityData.define(ELEMENT_TYPE, 0); //默认无重力
     }
 
     //重力
@@ -236,6 +247,14 @@ public class DanmakuBase extends ThrowableProjectile {
 
     public int getMAX_TICKS_EXISTED() {
         return MAX_TICKS_EXISTED == 0 ? DEF_MAX_TICKS_EXISTED : MAX_TICKS_EXISTED;
+    }
+
+    public DanmakuElementType getElementType() {
+        return DanmakuElementType.getType(this.entityData.get(ELEMENT_TYPE));
+    }
+
+    public void setElementType(DanmakuElementType elementType) {
+        this.entityData.set(ELEMENT_TYPE, elementType.ordinal());
     }
 
     public DanmakuType getDanmakuType() {
@@ -387,7 +406,7 @@ public class DanmakuBase extends ThrowableProjectile {
      * 触发效果（如火焰、附加buff等）
      */
     protected void doDamageEffects(LivingEntity owner, LivingEntity target) {
-
+        //元素弹幕效果
     }
 
     /**
@@ -401,7 +420,7 @@ public class DanmakuBase extends ThrowableProjectile {
 
         for (int i = 0; i < count; i++) {
             // 创建与当前弹幕相同类型和颜色的新弹幕
-            DanmakuBase newDanmaku = new DanmakuBase(level, owner, this.danmakuType, this.danmakuColor);
+            DanmakuBase newDanmaku = new DanmakuBase(level, owner, this.danmakuType, this.danmakuColor, this.elementType);
             newDanmaku.setPos(pos);
             newDanmaku.setDamage(this.getDamage());
             newDanmaku.setGravityVelocity(this.getGravity());

@@ -6,7 +6,7 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 
 public enum DanmakuColor {
-    // 各种颜色
+    // 各种颜色 对应原版15种染料
     WHITE(0xffffff, "white"),
     ORANGE(0xff7f00, "orange"), //橙色
     MAGENTA(0xff00fe, "magenta"), //品红色
@@ -30,7 +30,6 @@ public enum DanmakuColor {
 //    LIGHT_GREEN1(0xc4ff0e, "light_green1");
 //    WATER_GREEN(0x8cfffb, "water_green");
 //    LIGHT_GREEN(0x00a8f3, "light_green");
-//    LIGHT_GREEN(0x00ff00, "light_green");
 //    LIGHT_GREEN(0x00ff00, "light_green");
 
     private final String name;

@@ -40,8 +40,10 @@ public class DanmakuLaser extends DanmakuBase{
         super(TYPE, level, living);
         this.danmakuType = danmakuType;
         this.danmakuColor = danmakuColor;
+        this.elementType = DanmakuElementType.FIRE; //激光默认火焰元素
         this.setDanmakuType(this.danmakuType);
         this.setColor(this.danmakuColor);
+        this.setElementType(this.elementType);
         this.setGravityVelocity(0);
         this.setDanmakuPierce(true);
         this.setMaxLaserPierceNum(danmakuType.getIntSize() * 3);

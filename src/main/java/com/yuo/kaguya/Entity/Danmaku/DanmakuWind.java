@@ -25,12 +25,14 @@ public class DanmakuWind extends DanmakuBase {
         super(entityType, level);
     }
 
-    public DanmakuWind(Level level, LivingEntity living, DanmakuColor danmakuColor) {
+    public DanmakuWind(Level level, LivingEntity living, DanmakuColor danmakuColor, DanmakuElementType elementType) {
         super(TYPE, level, living);
         this.danmakuType = DanmakuType.WIND;
         this.danmakuColor = danmakuColor;
+        this.elementType = elementType;
         this.setDanmakuType(this.danmakuType);
         this.setColor(this.danmakuColor);
+        this.setElementType(this.elementType);
         this.setGravityVelocity(0);
         this.setMaxTicksExisted(MAX_TICKS_EXISTED);
     }

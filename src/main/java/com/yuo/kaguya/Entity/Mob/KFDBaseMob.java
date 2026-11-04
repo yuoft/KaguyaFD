@@ -5,6 +5,7 @@ import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.init.InitSounds;
 import com.yuo.kaguya.Entity.*;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuColor;
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuType;
 import com.yuo.kaguya.Item.ModItems;
@@ -160,7 +161,7 @@ public class KFDBaseMob extends Monster implements IMaid, RangedAttackMob {
             }else if (this.getType() == ModEntityTypes.KIRISAME_MARISA.get()){
                 KaguyaUtils.spawnLaser(this, level, false);
             }
-        } else DanmakuShootHelper.shootDanmakuMobBase(level, this, target, damageBase, color, DanmakuType.random(level.random));
+        } else DanmakuShootHelper.shootDanmakuMobBase(level, this, target, damageBase, color, DanmakuType.random(level.random), DanmakuElementType.random(level.random));
     }
 
     @Override

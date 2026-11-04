@@ -1,6 +1,7 @@
 package com.yuo.kaguya.Entity;
 
 import com.yuo.kaguya.Entity.Danmaku.DanmakuColor;
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuType;
 import com.yuo.kaguya.Item.ModItems;
@@ -61,7 +62,7 @@ public class DragonNeckEntity extends ThrowableItemProjectile {
 
             if (!level.isClientSide) {
                 DanmakuShootHelper.shootDanmakuHemisphereUniform(level, player, 50, DanmakuShootHelper.VAL_DEF, DanmakuShootHelper.INA_DEF,
-                        DanmakuColor.random(level.random), DanmakuType.MEDIUM_BALL, pos, false);
+                        DanmakuColor.random(level.random), DanmakuType.MEDIUM_BALL, DanmakuElementType.random(level.random), pos, false);
             }
 
             addBeamLaser(pos, level, player);

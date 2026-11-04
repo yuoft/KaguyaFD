@@ -1,0 +1,14 @@
+{
+    "parent": "minecraft:item/handheld",
+    "textures": {
+        "layer0": "kaguya:item/sakuya_watch"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "kaguya:is_stop": 1
+            },
+            "model": "kaguya:item/sakuya_stop_watch"
+        }
+    ]
+}

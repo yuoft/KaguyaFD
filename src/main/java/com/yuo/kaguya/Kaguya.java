@@ -5,6 +5,7 @@ import com.yuo.kaguya.Effect.ModEffects;
 import com.yuo.kaguya.Entity.ModEntityTypes;
 import com.yuo.kaguya.Item.ModItems;
 import com.yuo.kaguya.Menu.ModMenuTypes;
+import com.yuo.kaguya.NetWork.NetWorkHandler;
 import com.yuo.kaguya.Proxy.ClientProxy;
 import com.yuo.kaguya.Proxy.CommonProxy;
 import com.yuo.kaguya.Proxy.IProxy;
@@ -27,8 +28,6 @@ public class Kaguya {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SERVER_CONFIG); //配置文件
         final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-		//注册至mod总线
-        modEventBus.addListener(this::commonSetup);
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);
@@ -36,19 +35,17 @@ public class Kaguya {
         ModMenuTypes.MENU_TYPES.register(modEventBus);
         ModTileTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
-        proxy.registerHandlers();
+        proxy.registerHandlers(modEventBus);
     }
 
     /*
-    刷怪蛋
-    个性化怪物设计。
+    时停道具。
+    元素弹幕。生物头顶气泡（女仆表情包？）
+    添加更多怪物，技能，设计，掉落等个性化怪物设计。
     boss战。
     特定结构生成？
      */
 
-    private void commonSetup(final FMLCommonSetupEvent event) {
-        Config.loadConfig();
-    }
 
     /**
      * 检查mod

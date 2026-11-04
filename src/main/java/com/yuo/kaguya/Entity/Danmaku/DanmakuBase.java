@@ -1,6 +1,7 @@
 package com.yuo.kaguya.Entity.Danmaku;
 
 import com.yuo.kaguya.Effect.ModEffects;
+import com.yuo.kaguya.Item.Prpo.TimeStop.TimeStopManager;
 import com.yuo.kaguya.Item.Weapon.DanmakuDamageTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -148,6 +149,9 @@ public class DanmakuBase extends ThrowableProjectile {
 
     @Override
     public void tick() {
+        if (TimeStopManager.shouldFreeze(this)) {
+            return;
+        }
         super.tick();
         Level level = this.level();
 

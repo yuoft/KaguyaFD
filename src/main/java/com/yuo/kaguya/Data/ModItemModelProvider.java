@@ -2,6 +2,7 @@ package com.yuo.kaguya.Data;
 
 import com.yuo.kaguya.Item.*;
 import com.yuo.kaguya.Item.Prpo.StoneBowl;
+import com.yuo.kaguya.Item.Prpo.TimeStop.SakuyaWatch;
 import com.yuo.kaguya.KaguyaUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -23,7 +24,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         for (RegistryObject<Item> entry : ModItems.ITEMS.getEntries()) {
             Item item = entry.get();
-            if (item instanceof ModNoDataGenItem || item instanceof BlockItem){
+            if (item instanceof ModNoDataGenItem || item instanceof BlockItem || item instanceof SakuyaWatch){
                 continue;
             }
 

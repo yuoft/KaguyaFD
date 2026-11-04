@@ -35,14 +35,14 @@ public class HakureiReimu extends KFDBaseMob {
     protected boolean shouldAttackPlayer(LivingEntity living) {
         if (living == null || !living.isAlive()) return true;
 
-        // 检查是否穿戴全套金装备
+        // 检查是否穿戴任意金装备
         boolean hasGoldenArmor = isGoldenArmor(living.getItemBySlot(EquipmentSlot.HEAD)) ||
                 isGoldenArmor(living.getItemBySlot(EquipmentSlot.CHEST)) ||
                 isGoldenArmor(living.getItemBySlot(EquipmentSlot.LEGS)) ||
                 isGoldenArmor(living.getItemBySlot(EquipmentSlot.FEET));
 
 
-        if (!hasGoldenArmor) return true; // 未穿全套金甲，攻击
+        if (!hasGoldenArmor) return true; // 未穿金甲，攻击
 
         // 检查主手或副手是否持有金锭
         ItemStack mainHand = living.getMainHandItem();

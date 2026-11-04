@@ -56,8 +56,7 @@
 	"item.kaguya.pendulum": "Nazrin's Pendulum",
 	"item.kaguya.roukan_sword": "Roukan Sword",
 	"item.kaguya.ryuu_tama": "Dragon Neck Jade",
-	"item.kaguya.sakuya_stop_watch": "Stopwatch(WIP)",
-	"item.kaguya.sakuya_watch": "Sakuya's Pocket Watch(WIP)",
+	"item.kaguya.sakuya_watch": "Sakuya's Pocket Watch",
 	"item.kaguya.soul_torch": "Soul Lantern",
 	"item.kaguya.spiritual_strike_talisman": "Spiritual Strike Card",
 	"item.kaguya.sukima_gap": "Gap",
@@ -242,6 +241,7 @@
 	"info.kaguya.cursed_decoy_doll.wolf_name": "Cursed Doll Wolf",
 	"info.kaguya.cursed_decoy_doll.wolf_clear": "The Cursed Doll Wolf has disappeared.",
 	"info.kaguya.cursed_decoy_doll.wolf_did": "The Cursed Doll Wolf took a fatal blow for you.",
+	"info.kaguya.sakuya_watch.start": "Time Stop!",
 
 	"kaguya.message.login": "§bWelcome to the [Kaguya's Five Impossible Requests·Remake] mod. For issues, §aclick here!",
 	"kaguya.message.login0": "§ahttps://space.bilibili.com/21854371",

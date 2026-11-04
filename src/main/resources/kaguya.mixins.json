@@ -5,9 +5,18 @@
   "refmap": "kaguya.refmap.json",
   "plugin": "com.yuo.kaguya.Mixin.MixinPlugin",
   "mixins": [
-    "LightBoltRenderMixin"
+    "AbstractArrowFreezeMixin",
+    "AbstractHurtingProjectileFreezeMixin",
+    "FlowingFluidMixin",
+    "HopperFreezeMixin",
+    "LevelChunkBlockEntityTickMixin",
+    "LightBoltRenderMixin",
+    "ServerLevelTickChunkMixin",
+    "ThrowableProjectileFreezeMixin"
   ],
   "client": [
+    "ClientLevelFreezeMixin",
+    "ParticleFreezeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

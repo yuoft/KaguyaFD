@@ -56,8 +56,7 @@
 	"item.kaguya.pendulum": "娜兹玲灵摆",
 	"item.kaguya.roukan_sword": "楼观剑",
 	"item.kaguya.ryuu_tama": "龙颈之玉",
-	"item.kaguya.sakuya_stop_watch": "停表（WIP）",
-	"item.kaguya.sakuya_watch": "咲夜的怀表（WIP）",
+	"item.kaguya.sakuya_watch": "咲夜的怀表",
 	"item.kaguya.soul_torch": "人魂灯",
 	"item.kaguya.spiritual_strike_talisman": "灵击卡",
 	"item.kaguya.sukima_gap": "隙间",
@@ -242,6 +241,7 @@
 	"info.kaguya.cursed_decoy_doll.wolf_name": "魔偶狼",
 	"info.kaguya.cursed_decoy_doll.wolf_clear": "魔偶狼已消失",
 	"info.kaguya.cursed_decoy_doll.wolf_did": "魔偶狼替你承受了致命伤害",
+	"info.kaguya.sakuya_watch.start": "时间已经停止了!",
 
 	"kaguya.message.login":"§b欢迎游玩本模组[辉夜姬的五难题·重置]，问题反馈§a点击此处!",
 	"kaguya.message.login0":"§ahttps://space.bilibili.com/21854371",

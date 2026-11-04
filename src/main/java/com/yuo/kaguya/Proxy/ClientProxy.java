@@ -5,6 +5,7 @@ import com.yuo.kaguya.Item.ModColorItemUtils;
 import com.yuo.kaguya.Item.ModItems;
 import com.yuo.kaguya.Item.Prpo.Hisyaku;
 import com.yuo.kaguya.Item.Prpo.SukimaGap;
+import com.yuo.kaguya.Item.Prpo.TimeStop.SakuyaWatch;
 import com.yuo.kaguya.Item.Weapon.YuukaParasol;
 import com.yuo.kaguya.Menu.ModMenuTypes;
 import com.yuo.kaguya.KaguyaUtils;
@@ -20,12 +21,11 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 /**
  * 客户端属性注册
  */
-public class ClientProxy implements IProxy {
+public class ClientProxy extends CommonProxy {
 
-    @SuppressWarnings("removal")
     @Override
-    public void registerHandlers() {
-        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public void registerHandlers(IEventBus modBus) {
+        super.registerHandlers(modBus);
         modBus.addListener(this::clientSetup);
     }
 
@@ -35,9 +35,9 @@ public class ClientProxy implements IProxy {
             setRemorseRodProperty(ModItems.remorseRod.get());
             setHisyakuProperty(ModItems.hisyaku.get());
             setParasolProperty(ModItems.yuukaParasol.get());
+            setSakuyaWatchProperty(ModItems.sakuyaWatch.get());
             MenuScreens.register(ModMenuTypes.DANMAKU_CRAFT.get(), DanmakuCraftScreen::new);
         });
-//        ItemBlockRenderTypes.setRenderLayer(OreCropBlocks.customSapling.get(), RenderType.cutout());
     }
 
     private void setRemorseRodProperty(Item item){
@@ -48,6 +48,11 @@ public class ClientProxy implements IProxy {
     private void setHisyakuProperty(Item item){
         ItemProperties.register(item, KaguyaUtils.fa("water"), (stack, clientWorld, living, i)
                 -> living != null && stack.getOrCreateTag().getInt(Hisyaku.NBT_WATER_NUM) > 0 ? 1.0F : 0.0F);
+    }
+
+    private void setSakuyaWatchProperty(Item item){
+        ItemProperties.register(item, KaguyaUtils.fa("is_stop"), (stack, clientWorld, living, i)
+                -> living != null && stack.getOrCreateTag().getBoolean(SakuyaWatch.NBT_IS_STOP) ? 1.0F : 0.0F);
     }
 
     private void setParasolProperty(Item item){

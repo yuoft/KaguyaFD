@@ -26,5 +26,10 @@ public class NetWorkHandler {
                 TotemPacket::toBytes,
                 TotemPacket::new,
                 TotemPacket::handler);
+        INSTANCE.registerMessage(nextID(),
+                TimeStopPacket.class,
+                TimeStopPacket::toBytes,
+                TimeStopPacket::new,
+                TimeStopPacket::handler);
     }
 }

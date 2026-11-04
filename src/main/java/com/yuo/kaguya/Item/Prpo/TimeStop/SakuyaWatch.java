@@ -20,17 +20,27 @@ public class SakuyaWatch extends KaguyaPrpo {
 
         if (!level.isClientSide) {
             if (TimeStopManager.isActive()) {
+                // ✅ 发起者再次右键：提前结束时停
+                if (player.getUUID().equals(TimeStopManager.getCasterUUID())) {
+                    TimeStopManager.stop();
+                    level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                            SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1F);
+                    return InteractionResultHolder.sidedSuccess(stack, false);
+                }
+
+                // 其他玩家：提示已激活
                 player.displayClientMessage(Component.translatable("info.kaguya.sakuya_watch.start"), false);
                 return InteractionResultHolder.fail(stack);
             }
 
+            // 正常开启
             TimeStopManager.start(player);
             stack.getOrCreateTag().putBoolean(NBT_IS_STOP, true);
 
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1F);
+                    SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1F);
 
-            player.getCooldowns().addCooldown(this, 10/*TimeStopManager.DURATION_TICKS + 20 * 30*/);
+            player.getCooldowns().addCooldown(this, 10);
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

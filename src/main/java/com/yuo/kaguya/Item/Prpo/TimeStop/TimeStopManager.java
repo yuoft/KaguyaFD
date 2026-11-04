@@ -1,5 +1,6 @@
 package com.yuo.kaguya.Item.Prpo.TimeStop;
 
+import com.yuo.kaguya.Item.ModItems;
 import com.yuo.kaguya.NetWork.NetWorkHandler;
 import com.yuo.kaguya.NetWork.TimeStopPacket;
 import net.minecraft.core.BlockPos;
@@ -94,6 +95,7 @@ public class TimeStopManager {
                     caster.level().playSound(null, caster.getX(), caster.getY(), caster.getZ(),
                             SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1f);
 
+                    caster.getCooldowns().addCooldown(ModItems.sakuyaWatch.get(), DURATION_TICKS * 2);
                     // ✅ 主动唤醒领域内的流体
                     wakeFluids(caster.serverLevel());
                 }

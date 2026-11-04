@@ -33,8 +33,9 @@ public class DanmakuCraftMenu extends AbstractContainerMenu {
         this.addSlot(new DanmakuColorSlot(tile, 1, 88, 35));
         this.addSlot(new DanmakuPPotionSlot(tile, 2, 88, 53));
 
-        this.addSlot(new DanmakuSlot(tile, 3, 110, 17)); //待升级弹幕
-        this.addSlot(new ResultSlot(player, tile, 4, 146, 35)); //输出
+        this.addSlot(new DanmakuElementSlot(tile, 3, 110, 53)); //待升级弹幕
+        this.addSlot(new DanmakuSlot(tile, 4, 110, 17)); //待升级弹幕
+        this.addSlot(new ResultSlot(player, tile, 5, 146, 35)); //输出
 
         int k;
         for(k = 0; k < 3; ++k) {
@@ -55,7 +56,7 @@ public class DanmakuCraftMenu extends AbstractContainerMenu {
         if (slot.hasItem()) {
             ItemStack slotItem = slot.getItem();
             stack = slotItem.copy();
-            if (slotId >= 5 && slotId < 41) {
+            if (slotId >= 6 && slotId < 42) {
                 if (slotItem.getItem() instanceof DanmakuShotItem){
                     if (!this.moveItemStackTo(slotItem, 3, 4, false)) {
                         return ItemStack.EMPTY;
@@ -69,7 +70,7 @@ public class DanmakuCraftMenu extends AbstractContainerMenu {
                         return ItemStack.EMPTY;
                     }
                 }
-            } else if (!this.moveItemStackTo(slotItem, 5, 41, false)) {
+            } else if (!this.moveItemStackTo(slotItem, 6, 41, false)) {
                 return ItemStack.EMPTY;
             }
 

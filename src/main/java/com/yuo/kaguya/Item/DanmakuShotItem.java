@@ -26,27 +26,11 @@ public class DanmakuShotItem extends Item {
     public static final String NBT_DANMAKU_DAMAGE = "DanmakuDamage";
     public static final String NBT_DANMAKU_ELEMENT = "DanmakuElement";
     private final DanmakuType danmakuType;
-    private DanmakuColor danmakuColor;
-    private DanmakuElementType elementType;
 
     public DanmakuShotItem(DanmakuType type) {
         super(new Properties().stacksTo(64));
         this.danmakuType = type;
-        this.danmakuColor = GRAY;
-        this.elementType = DanmakuElementType.NULL;
     }
-
-//    @Override
-//    public @NotNull ItemStack getDefaultInstance() {
-//        ItemStack stack = new ItemStack(this);
-//        CompoundTag tag = new CompoundTag();
-//        tag.putString(NBT_DANMAKU_COLOR, danmakuColor.getName());
-//        tag.putFloat(NBT_DANMAKU_DAMAGE, danmakuType.getDamage());
-//        tag.putString(NBT_DANMAKU_ELEMENT, elementType.getName());
-//        stack.setTag(tag);
-//        return stack;
-//    }
-
 
     @Override
     public Component getName(ItemStack stack) {
@@ -58,16 +42,17 @@ public class DanmakuShotItem extends Item {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
         CompoundTag tag = stack.getOrCreateTag();
         String color = tag.getString(NBT_DANMAKU_COLOR);
+        DanmakuColor danmakuColor = getDanmakuColor(stack);
         String element = tag.getString(NBT_DANMAKU_ELEMENT);
         float damage = tag.getFloat(NBT_DANMAKU_DAMAGE);
         if (!color.isEmpty()){
             components.add(Component.translatable("info.kaguya.danmaku_shot_item.color")
-                    .append(Component.translatable("info.kaguya.color." + color)));
+                    .append(Component.translatable("info.kaguya.color." + color)).withStyle(style -> style.withColor(danmakuColor.getRgb())));
         }
-        if (damage > 0) components.add(Component.translatable("info.kaguya.danmaku_shot_item.damage", damage));
+        if (damage > 0) components.add(Component.translatable("info.kaguya.danmaku_shot_item.damage", damage).withStyle(style -> style.withColor(danmakuColor.getRgb())));
         if (!element.isEmpty() && !element.equals("null")){
             components.add(Component.translatable("info.kaguya.danmaku_shot_item.element")
-                    .append(Component.translatable("info.kaguya.element." + element)));
+                    .append(Component.translatable("info.kaguya.element." + element)).withStyle(style -> style.withColor(danmakuColor.getRgb())));
         }
     }
 
@@ -78,7 +63,7 @@ public class DanmakuShotItem extends Item {
         String color = stack.getOrCreateTag().getString(NBT_DANMAKU_COLOR);
         DanmakuType danmakuType = this.danmakuType;
         DanmakuColor danmakuColor = DanmakuColor.getColor(color);
-        DanmakuElementType elementType = this.elementType;
+        DanmakuElementType elementType = getDanmakuElement(stack);
         float danmakuDamage = getDanmakuDamage(stack);
         switch (danmakuType) {
             case BUTTER_FLY -> DanmakuShootHelper.shootDanmakuFly(world, player, VAL_DEF / 2, INA_DEF, danmakuColor, elementType, danmakuDamage);
@@ -103,7 +88,7 @@ public class DanmakuShotItem extends Item {
         if (color.isEmpty()){
             tag.putString(NBT_DANMAKU_COLOR, GRAY.getName());
             tag.putFloat(NBT_DANMAKU_DAMAGE, danmakuType.getDamage());
-            tag.putString(NBT_DANMAKU_ELEMENT, elementType.getName());
+            tag.putString(NBT_DANMAKU_ELEMENT, DanmakuElementType.NULL.getName());
             stack.setTag(tag);
         }
     }
@@ -112,13 +97,6 @@ public class DanmakuShotItem extends Item {
         return danmakuType;
     }
 
-    public DanmakuColor getDanmakuColor() {
-        return danmakuColor;
-    }
-
-    public DanmakuElementType getElementType() {
-        return elementType;
-    }
 
     public static int getColor(ItemStack stack, int i) {
         String color = stack.getOrCreateTag().getString(NBT_DANMAKU_COLOR);
@@ -130,7 +108,6 @@ public class DanmakuShotItem extends Item {
 
     public static void setDanmakuColor(ItemStack stack, DanmakuColor color) {
         if (color == null) return;
-        ((DanmakuShotItem) stack.getItem()).danmakuColor = color;
         stack.getOrCreateTag().putString(NBT_DANMAKU_COLOR, color.getName());
     }
 

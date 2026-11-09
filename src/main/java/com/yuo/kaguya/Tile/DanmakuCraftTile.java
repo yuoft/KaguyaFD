@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,39 +56,10 @@ public class DanmakuCraftTile extends BaseContainerBlockEntity {
             float damage = getPPtionDamage(bigP);
             DanmakuShotItem.setDanmakuDamage(copy, damage);
         }
-        if (!thP.isEmpty()) copy.setCount(2);
+        if (!thP.isEmpty()) copy.setCount(copy.getCount() + thP.getCount());
         if (!element.isEmpty()) DanmakuShotItem.setDanmakuElement(copy, DanmakuElementType.getTypeForItem(element.getItem()));
 
         setOutput(danmakuCraftTile, copy);
-//        if (base.getItem() instanceof ModColorCraftItem) { //物品染色
-//            if (!dye.isEmpty() && thP.isEmpty() && bigP.isEmpty()) {
-//                ItemStack copy = base.copy();
-//                DanmakuColor color = DanmakuColor.getColorFromDye(dye);
-//                ModColorItemUtils.setColor(copy, color);
-//                danmakuCraftTile.setItem(5, copy);
-//            }else danmakuCraftTile.setItem(5, ItemStack.EMPTY);
-//        }else { //弹幕属性修改
-//            ItemStack copy = base.copy();
-//            if (!danmakuCraftTile.isInputEmpty()) {
-//
-//                if (dye.isEmpty() && bigP.isEmpty())
-//                    copy = ItemStack.EMPTY;
-//                DanmakuColor color = DanmakuColor.getColorFromDye(dye);
-//                if (dye.isEmpty())
-//                    color = DanmakuShotItem.getDanmakuColor(copy);
-//                float damage = getPPtionDamage(bigP);
-//                DanmakuShotItem.setDanmakuColor(copy, color);
-//                DanmakuShotItem.setDanmakuDamage(copy, damage);
-//                if (!thP.isEmpty()) copy.setCount(2);
-//                if (!element.isEmpty()) DanmakuShotItem.setDanmakuElement(copy, ElementType.getTypeForItem(element.getItem()));
-//                danmakuCraftTile.setItem(5, copy);
-//            }else if (!thP.isEmpty()){
-//                copy.setCount(2);
-//                danmakuCraftTile.setItem(5, copy);
-//            }else if (!element.isEmpty()){
-//                DanmakuShotItem.setDanmakuElement(copy, ElementType.getTypeForItem(element.getItem()));
-//            }else danmakuCraftTile.setItem(5, ItemStack.EMPTY);
-//        }
     }
 
     /** 只有输出内容变化时才写入，避免每 tick 无意义的 setItem 和数据同步 */
@@ -120,10 +92,20 @@ public class DanmakuCraftTile extends BaseContainerBlockEntity {
     /**
      * 清除输入和基材
      */
-    public void clearInputContent(){
+    public void clearInputContent() {
         for (int i = 0; i < 5; i++) {
-            if (i == 2) stacks.set(i, ItemStack.EMPTY); //灵力道具全消耗 提升伤害
-            else stacks.get(i).shrink(1);
+            switch (i) {
+                case 0, 2, 4 -> stacks.set(i, ItemStack.EMPTY);   // 得分道具、灵力道具, 基材：全消耗
+                case 1 -> stacks.get(i).shrink(1);             // 染料：消耗 1 个
+                case 3 -> {                                     // 元素物品
+                    ItemStack elementItem = stacks.get(i);
+                    if (elementItem.is(Items.WATER_BUCKET) || elementItem.is(Items.LAVA_BUCKET) || elementItem.is(Items.POWDER_SNOW_BUCKET)) {
+                        stacks.set(i, new ItemStack(Items.BUCKET));   //返还空桶
+                    }else {
+                        elementItem.shrink(1);               // 其他元素材料消耗 1 个
+                    }
+                }
+            }
         }
     }
 

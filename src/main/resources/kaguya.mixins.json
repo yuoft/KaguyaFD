@@ -11,6 +11,7 @@
     "HopperFreezeMixin",
     "LevelChunkBlockEntityTickMixin",
     "LightBoltRenderMixin",
+    "LivingEntityHealMixin",
     "ServerLevelTickChunkMixin",
     "ThrowableProjectileFreezeMixin"
   ],

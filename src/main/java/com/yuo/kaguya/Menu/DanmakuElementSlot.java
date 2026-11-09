@@ -1,5 +1,6 @@
 package com.yuo.kaguya.Menu;
 
+import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
@@ -13,7 +14,6 @@ public class DanmakuElementSlot extends Slot {
 
     @Override
     public boolean mayPlace(ItemStack stack) {
-        Item item = stack.getItem();
-        return item == Items.ICE || item == Items.BLAZE_ROD;
+        return DanmakuElementType.getTypeForItem(stack.getItem()) != DanmakuElementType.NULL;
     }
 }

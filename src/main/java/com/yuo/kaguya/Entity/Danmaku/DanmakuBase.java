@@ -12,22 +12,19 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -35,14 +32,12 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
-
 public class DanmakuBase extends ThrowableProjectile {
     public static final EntityType<DanmakuBase> TYPE = EntityType.Builder.<DanmakuBase>of(DanmakuBase::new, MobCategory.MISC)
             .sized(0.25F, 0.25F).clientTrackingRange(6).updateInterval(10).noSave().build("danmaku");
 
     protected int MAX_TICKS_EXISTED; //生命周期
-    protected static final int DEF_MAX_TICKS_EXISTED = 200; //生命周期
+    public static final int DEF_MAX_TICKS_EXISTED = 200; //生命周期
     protected DanmakuType danmakuType;
     protected DanmakuColor danmakuColor;
     protected DanmakuElementType elementType;
@@ -50,8 +45,7 @@ public class DanmakuBase extends ThrowableProjectile {
     protected boolean isSpawnFlower; //是否在落在草地后生成花
     private boolean isDiffusionSpawned; //是否由扩散效果生成
     private boolean isHomingTarget; //是否可以追踪目标
-    private LivingEntity homingTarget;          // 追踪目标
-    private static final int HOMING_COOLDOWN = 4; // 每4 tick更新一次方向
+    private LivingEntity homingTarget; // 追踪目标
     protected static final EntityDataAccessor<Integer> DANMAKU_TYPE = SynchedEntityData.defineId(DanmakuBase.class, EntityDataSerializers.INT); //弹幕类型--圆，方，星。。。
     protected static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(DanmakuBase.class, EntityDataSerializers.INT); //弹幕颜色
     protected static final EntityDataAccessor<Integer> EXPAND = SynchedEntityData.defineId(DanmakuBase.class, EntityDataSerializers.INT); //弹幕大小
@@ -100,38 +94,49 @@ public class DanmakuBase extends ThrowableProjectile {
         }
         Level level = this.level();
 
-        if (entity instanceof LivingEntity target) {
-            DamageSource damageSource;
-            if (this.getOwner() instanceof LivingEntity owner){
-                damageSource = DanmakuDamageTypes.danmaku(target, owner);
-            }else {
-                damageSource = this.damageSources().generic();
+        if (!(entity instanceof LivingEntity target)) return;
+        LivingEntity owner = this.getOwner() instanceof LivingEntity le ? le : null;
+        // 有 owner 用弹幕伤害源，无 owner（发射器）用 generic
+        DamageSource damageSource = owner != null ? DanmakuDamageTypes.danmaku(target, owner) : this.damageSources().generic();
+
+        // 设置最后攻击者
+        if (owner != null) target.setLastHurtByMob(owner);
+        // 应用伤害
+        float damage = getDamage();
+        DanmakuElementType element = getElementType();
+        // 金：破甲（无视 50% 护甲减伤）
+        if (element == DanmakuElementType.GOLD) {
+            damage = DanmakuEffectUtil.applyGoldArmorPiercing(target, damage);
+        }
+
+        // 圣光：对不死生物双倍伤害
+        if (element == DanmakuElementType.LIGHTNING && target.getMobType() == MobType.UNDEAD) {
+            damage *= 2.0F;
+        }
+        if (target.hurt(damageSource, damage)) {
+            // 触发玩家攻击成功事件（如果攻击者是玩家）
+            if (target != owner && target instanceof Player && owner instanceof ServerPlayer && !this.isSilent()) {
+                ((ServerPlayer) owner).connection.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.ARROW_HIT_PLAYER, 0.0F));
             }
 
-            if (this.getOwner() instanceof LivingEntity owner) {
-                // 设置最后攻击者
-                target.setLastHurtByMob(owner);
-                // 应用伤害
-                if (target.hurt(damageSource, getDamage())) {
-                    // 触发玩家攻击成功事件（如果攻击者是玩家）
-                    if (target != owner && target instanceof Player && owner instanceof ServerPlayer && !this.isSilent()) {
-                        ((ServerPlayer)owner).connection.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.ARROW_HIT_PLAYER, 0.0F));
-                    }
+            if (!level.isClientSide) {
+                this.knockbackTarget(target);
+                this.doDamageEffects(owner, target);
 
-                    if (!level.isClientSide) {
-                        this.knockbackTarget(target);
-                        this.doDamageEffects(owner, target);
-                        if (!isDanmakuPierce()) {
-                            if (!isDiffusionSpawned() && owner.isAlive()) {
-                                MobEffectInstance effect = owner.getEffect(ModEffects.diffusion.get());
-                                if (effect != null) {
-                                    int extraCount = Math.min((effect.getAmplifier() + 1) * 2, 20); //限制buff X级
-                                    spawnDiffusionDanmaku(owner, level, extraCount);
-                                }
-                            }
-                            this.discard();
+                if (owner != null){
+                    if (element == DanmakuElementType.LIGHTNING && owner.isAlive()) {
+                        DanmakuEffectUtil.healOwnerOnLightHit(owner, level);
+                    }
+                    if (!isDiffusionSpawned() && owner.isAlive()) {
+                        MobEffectInstance effect = owner.getEffect(ModEffects.diffusion.get());
+                        if (effect != null) {
+                            int extraCount = Math.min((effect.getAmplifier() + 1) * 2, 20); //限制buff X级
+                            DanmakuEffectUtil.spawnDiffusionDanmaku(owner, level, extraCount, this);
                         }
                     }
+                }
+                if (!isDanmakuPierce()) {
+                    this.discard();
                 }
             }
         }
@@ -143,18 +148,23 @@ public class DanmakuBase extends ThrowableProjectile {
 
         BlockPos pos = result.getBlockPos();
         Level level = level();
-        if (!level.isClientSide) {
-            BlockState state = level.getBlockState(pos);
-            if (state.getBlock() == Blocks.GRASS_BLOCK && this.isSpawnFlower){
-                BlockPos above = pos.above();
-                DanmakuColor color = this.getColor();
-                BlockState flowerByColor = getFlowerByColor(color);
-                level.setBlockAndUpdate(above, flowerByColor);
-                this.discard();
-            }else { //点燃，冻结...
+        if (level.isClientSide) return;
 
-            }
+        BlockState state = level.getBlockState(pos);
+
+        // 生成花朵
+        if (state.getBlock() == Blocks.GRASS_BLOCK && this.isSpawnFlower) {
+            BlockPos above = pos.above();
+            DanmakuColor color = this.getColor();
+            BlockState flowerByColor = DanmakuEffectUtil.getFlowerByColor(color, random);
+            level.setBlockAndUpdate(above, flowerByColor);
+            this.discard();
+            return;
         }
+
+        // 元素效果
+        DanmakuElementType elementType = getElementType();
+        DanmakuEffectUtil.applyElementEffects(result, elementType, this);
     }
 
     @Override
@@ -165,12 +175,29 @@ public class DanmakuBase extends ThrowableProjectile {
         super.tick();
         Level level = this.level();
 
+        // ✅ 手动检测流体命中（onHitBlock 对流体不触发）
+        if (!this.level().isClientSide && this.isAlive()) {
+            BlockPos pos = this.blockPosition();
+            FluidState fluid = this.level().getFluidState(pos);
+            if (!fluid.isEmpty() && this.getElementType() == DanmakuElementType.ICE) {
+                if (fluid.is(FluidTags.WATER)) {
+                    this.level().setBlockAndUpdate(pos, Blocks.ICE.defaultBlockState());
+                    this.discard();
+                    return;
+                } else if (fluid.is(FluidTags.LAVA)) {
+                    this.level().setBlockAndUpdate(pos, Blocks.OBSIDIAN.defaultBlockState());
+                    this.discard();
+                    return;
+                }
+            }
+        }
+
         // 追踪逻辑
         if (!level.isClientSide) {
-            if (this.tickCount % HOMING_COOLDOWN == 0 && isHomingTarget()){
+            if (this.tickCount % DanmakuEffectUtil.HOMING_COOLDOWN == 0 && isHomingTarget()){
                 if (!this.hasHomingTarget()){ //没目标
                     //重新追踪一个目标
-                    LivingEntity target = findHomingTarget(this, this.tickCount < HOMING_COOLDOWN ? 16 : 8);
+                    LivingEntity target = DanmakuEffectUtil.findHomingTarget(this);
                     if (target != null) {
                         this.setHomingTarget(target);
                     }
@@ -334,64 +361,6 @@ public class DanmakuBase extends ThrowableProjectile {
     }
 
     /**
-     * 根据弹幕颜色在草地上生成对应的花
-     */
-    private BlockState getFlowerByColor(DanmakuColor color) {
-        BlockState state;
-        switch (color) {
-            case WHITE:
-                state = Blocks.LILY_OF_THE_VALLEY.defaultBlockState();
-                break; // 白色 -> 铃兰
-            case ORANGE:
-                state = Blocks.ORANGE_TULIP.defaultBlockState();
-                break; // 橙色 -> 橙色郁金香
-            case MAGENTA:
-                state = Blocks.ALLIUM.defaultBlockState();
-                break; //绒球葱
-            case LIGHT_BLUE:
-                state = Blocks.BLUE_ORCHID.defaultBlockState();
-                break;  // 淡蓝色 -> 兰花
-            case YELLOW:
-                state = Blocks.DANDELION.defaultBlockState();
-                break; // 黄色 -> 蒲公英
-            case PINK:
-                state = Blocks.PINK_TULIP.defaultBlockState();
-                break; // 粉红色郁金香
-
-            // 淡灰色 -> 滨菊 或 蓝花美耳草 或 白色郁金香
-            case LIGHT_GRAY: {
-                int r = random.nextInt(3);
-                if (r == 0) state = Blocks.OXEYE_DAISY.defaultBlockState();    // 滨菊
-                else if (r == 1) state = Blocks.AZURE_BLUET.defaultBlockState(); // 蓝花美耳草
-                else state = Blocks.WHITE_TULIP.defaultBlockState();          // 白色郁金香
-            }
-            break;
-            case BLUE:
-                state = Blocks.CORNFLOWER.defaultBlockState();
-                break;  // 蓝色 -> 矢车菊
-            case GREEN:
-                state = Blocks.FERN.defaultBlockState();
-                break;    // 蕨
-
-            // 红色 -> 红色郁金香 或 虞美人
-            case RED: {
-                int r = random.nextInt(2);
-                if (r == 0) state = Blocks.RED_TULIP.defaultBlockState();    // 红色郁金香
-                else state = Blocks.POPPY.defaultBlockState();    // 虞美人
-            }
-            break;
-            case BLACK:
-                state = Blocks.WITHER_ROSE.defaultBlockState();
-                break; // 黑色 -> 凋零玫瑰
-
-            default:
-                state = Blocks.DEAD_BUSH.defaultBlockState();
-                break; // 默认 -> 枯萎灌木
-        }
-        return state;
-    }
-
-    /**
      * 弹幕击退
      */
     protected void knockbackTarget(LivingEntity target) {
@@ -407,49 +376,23 @@ public class DanmakuBase extends ThrowableProjectile {
      */
     protected void doDamageEffects(LivingEntity owner, LivingEntity target) {
         //元素弹幕效果
-    }
-
-    /**
-     * 向四周随机方向发射扩散弹幕
-     * @param owner 弹幕所有者（用于设置新弹幕的所有者）
-     * @param count 要生成的弹幕数量
-     */
-    private void spawnDiffusionDanmaku(LivingEntity owner, Level level, int count) {
-        Vec3 pos = this.position();
-        RandomSource random = level.getRandom();
-
-        for (int i = 0; i < count; i++) {
-            // 创建与当前弹幕相同类型和颜色的新弹幕
-            DanmakuBase newDanmaku = new DanmakuBase(level, owner, this.danmakuType, this.danmakuColor, this.elementType);
-            newDanmaku.setPos(pos);
-            newDanmaku.setDamage(this.getDamage());
-            newDanmaku.setGravityVelocity(this.getGravity());
-            newDanmaku.setDanmakuPierce(this.isDanmakuPierce());
-            newDanmaku.setSpawnFlower(this.isSpawnFlower());
-            newDanmaku.setMaxTicksExisted(this.getMAX_TICKS_EXISTED());
-            newDanmaku.setOwner(this.getOwner());
-            // 标记为由扩散生成，防止二次扩散
-            newDanmaku.setDiffusionSpawned(true);
-
-            // 生成随机方向（球面均匀分布）
-            double theta = random.nextDouble() * 2 * Math.PI;      // 水平角
-            double phi = Math.acos(2 * random.nextDouble() - 1);   // 垂直角（保证球面均匀）
-
-            double dx = Math.sin(phi) * Math.cos(theta);
-            double dy = Math.sin(phi) * Math.sin(theta);
-            double dz = Math.cos(phi);
-
-            // 设置速度（速度大小与原弹幕当前速度一致或使用固定值）
-            float speed = (float) this.getDeltaMovement().length() / 2;
-            if (speed < 0.1f) speed = DanmakuShootHelper.VAL_DEF / 4; // 若原弹幕速度过小，使用默认速度
-
-            newDanmaku.setDeltaMovement(dx * speed, dy * speed, dz * speed);
-
-            DanmakuShootHelper.addEntityAndSound(level, owner, newDanmaku);
+        DanmakuElementType elementType = getElementType();
+        switch (elementType) {
+            case FIRE -> target.setSecondsOnFire(elementType.getEffectTime() / 20);
+            case ICE -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, elementType.getEffectTime(), 0));
+            case LIGHTNING -> target.addEffect(new MobEffectInstance(MobEffects.GLOWING, elementType.getEffectTime(), 0));
+            case DARKNESS -> {
+                target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, elementType.getEffectTime(), 0));
+                target.addEffect(new MobEffectInstance(ModEffects.NO_HEAL.get(), elementType.getEffectTime() * 2, 0));
+            }
+            case POISON -> target.addEffect(new MobEffectInstance(MobEffects.POISON, elementType.getEffectTime(), 0));
+            case WATER -> {
+                if (target.isOnFire() || target.getRemainingFireTicks() > 0) {
+                    target.clearFire();
+                }
+            }
+            default -> { }
         }
-
-        // 播放一个音效提示（可选）
-        level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.EVOKER_CAST_SPELL, owner.getSoundSource(), 0.5f, 1.2f);
     }
 
     /**
@@ -478,39 +421,5 @@ public class DanmakuBase extends ThrowableProjectile {
 
         // 可选：增加一点视觉反馈（追踪尾迹粒子）
         level.addParticle(ParticleTypes.END_ROD, myPos.x, myPos.y, myPos.z, 0, 0, 0);
-    }
-
-    /**
-     * 寻找适合追踪的敌对目标
-     * @param danmaku 玩家
-     * @param maxDistance 最大搜索距离
-     * @return 最近的符合条件的生物，若无则返回 null
-     */
-    public LivingEntity findHomingTarget(DanmakuBase danmaku, double maxDistance) {
-        Level level = this.level();
-        Entity owner = danmaku.getOwner();
-        LivingEntity closestTarget = null;
-        if (owner instanceof LivingEntity living) {
-            AABB searchBox = danmaku.getBoundingBox().inflate(maxDistance);
-            List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != living && e.isAlive() && e instanceof Enemy);
-
-            double closestDistanceSqr = Double.MAX_VALUE;
-
-            for (LivingEntity entity : entities) {
-                // 1. 刚发射时的目标必须直接可见（无方块遮挡）
-                if (this.tickCount <= HOMING_COOLDOWN && !living.hasLineOfSight(entity)) continue;
-
-                // 2. 计算距离（使用平方距离，避免 sqrt）
-                double distSqr = entity.distanceToSqr(danmaku);
-                if (distSqr > maxDistance * maxDistance) continue;
-
-                if (distSqr < closestDistanceSqr) {
-                    closestDistanceSqr = distSqr;
-                    closestTarget = entity;
-                }
-            }
-        }
-
-        return closestTarget;
     }
 }

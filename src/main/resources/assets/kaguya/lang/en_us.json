@@ -134,6 +134,7 @@
 	"effect.kaguya.diffusion": "Diffusion",
 	"effect.kaguya.homing": "Homing",
 	"effect.kaguya.expand": "Danmaku Expand",
+	"effect.kaguya.no_heal": "Healing Block",
 
 	"container.kaguya.danmaku_craft": "Danmaku Crafting Table",
 
@@ -197,6 +198,7 @@
 	"info.kaguya.damage_source.danmaku_player": "%s was killed by %s using danmaku",
 	"info.kaguya.hisou_sword": "Current Temperament: ",
 	"info.kaguya.extend": "Functions like a Totem of Undying",
+
 	"info.kaguya.danmaku_shot_item.color": "Danmaku Color: ",
 	"info.kaguya.danmaku_shot_item.damage": "Danmaku Damage: %s",
 	"info.kaguya.danmaku_shot_item.element": "Danmaku Element: ",
@@ -238,13 +240,22 @@
 	"info.kaguya.color.light_green": "Light Green",
 	"info.kaguya.color.red": "Red",
 	"info.kaguya.color.black": "Black",
-	"info.kaguya.element.fire": "Fire",
-	"info.kaguya.element.ice": "Ice",
+
+	"info.kaguya.element.fire": "Flame",
+	"info.kaguya.element.ice": "Frost",
+	"info.kaguya.element.earth": "Earth",
+	"info.kaguya.element.wood": "Growth",
+	"info.kaguya.element.gold": "Gilded",
+	"info.kaguya.element.water": "Aqua",
+	"info.kaguya.element.poison": "Venom",
+	"info.kaguya.element.lightning": "Radiance",
+	"info.kaguya.element.darkness": "Shadow",
 
 	"info.kaguya.cursed_decoy_doll.wolf_name": "Cursed Doll Wolf",
 	"info.kaguya.cursed_decoy_doll.wolf_clear": "The Cursed Doll Wolf has disappeared.",
 	"info.kaguya.cursed_decoy_doll.wolf_did": "The Cursed Doll Wolf took a fatal blow for you.",
 	"info.kaguya.sakuya_watch.start": "Time Stop!",
+	"info.kaguya.no_heal.blocked": "During the healing ban, health cannot be restored",
 
 	"kaguya.message.login": "§bWelcome to the [Kaguya's Five Impossible Requests·Remake] mod. For issues, §aclick here!",
 	"kaguya.message.login0": "§ahttps://space.bilibili.com/21854371",

@@ -134,6 +134,7 @@
 	"effect.kaguya.diffusion": "扩散",
 	"effect.kaguya.homing": "追踪",
 	"effect.kaguya.expand": "魔涌",
+	"effect.kaguya.no_heal": "禁疗",
 
 	"container.kaguya.danmaku_craft": "弹幕工作台",
 
@@ -197,6 +198,7 @@
 	"info.kaguya.damage_source.danmaku_player": "%s被%s使用弹幕击杀",
 	"info.kaguya.hisou_sword": "当前气质：",
 	"info.kaguya.extend": "效果同不死图腾",
+
 	"info.kaguya.danmaku_shot_item.color": "弹幕颜色：",
 	"info.kaguya.danmaku_shot_item.damage": "弹幕伤害：%s",
 	"info.kaguya.danmaku_shot_item.element": "弹幕元素：",
@@ -238,13 +240,22 @@
 	"info.kaguya.color.light_green": "亮绿色",
 	"info.kaguya.color.red": "红色",
 	"info.kaguya.color.black": "黑色",
+
 	"info.kaguya.element.fire": "火焰",
 	"info.kaguya.element.ice": "寒冰",
+	"info.kaguya.element.earth": "大地",
+	"info.kaguya.element.wood": "生长",
+	"info.kaguya.element.gold": "锐金",
+	"info.kaguya.element.water": "流水",
+	"info.kaguya.element.poison": "剧毒",
+	"info.kaguya.element.lightning": "圣光",
+	"info.kaguya.element.darkness": "暗影",
 
 	"info.kaguya.cursed_decoy_doll.wolf_name": "魔偶狼",
 	"info.kaguya.cursed_decoy_doll.wolf_clear": "魔偶狼已消失",
 	"info.kaguya.cursed_decoy_doll.wolf_did": "魔偶狼替你承受了致命伤害",
 	"info.kaguya.sakuya_watch.start": "时间已经停止了!",
+	"info.kaguya.no_heal.blocked": "禁疗中，无法恢复生命",
 
 	"kaguya.message.login":"§b欢迎游玩本模组[辉夜姬的五难题·重置]，问题反馈§a点击此处!",
 	"kaguya.message.login0":"§ahttps://space.bilibili.com/21854371",

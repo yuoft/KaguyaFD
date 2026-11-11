@@ -3,6 +3,10 @@ package com.yuo.kaguya.Entity.Mob;
 import com.github.tartaricacid.touhoulittlemaid.api.entity.IMaid;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.init.InitSounds;
+import com.yuo.kaguya.Client.Render.Mob.YSMChatBubbleManager;
+import com.yuo.kaguya.Client.Render.Mob.YSMRandomEmoji;
+import com.yuo.kaguya.Client.Render.Mob.Bubble.YsmChatBubbleDataCollection;
+import com.yuo.kaguya.Client.Render.Mob.Bubble.YsmChatBubbleRegister;
 import com.yuo.kaguya.Entity.*;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuColor;
 import com.yuo.kaguya.Entity.Danmaku.DanmakuElementType;
@@ -14,6 +18,8 @@ import com.yuo.kaguya.KaguyaUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
@@ -43,11 +49,14 @@ import java.util.List;
 
 public class KFDBaseMob extends Monster implements IMaid, RangedAttackMob {
     protected String modelId;
+    private final YSMChatBubbleManager chatBubbleManager;
+    private static final EntityDataAccessor<YsmChatBubbleDataCollection>  CHAT_BUBBLE = SynchedEntityData.defineId(KFDBaseMob.class, YsmChatBubbleRegister.INSTANCE);;
 
     public KFDBaseMob(EntityType<? extends Monster> type, Level level) {
         super(type, level);
 //        this.setPersistenceRequired();
         this.setModelId(getRegId(type.getDescriptionId()));
+        this.chatBubbleManager = new YSMChatBubbleManager(this);
     }
 
     @Override
@@ -57,6 +66,23 @@ public class KFDBaseMob extends Monster implements IMaid, RangedAttackMob {
         if (this.tickCount % 20 == 0) {
             this.heal(1);
         }
+
+        if (level().isClientSide) return;
+
+        this.chatBubbleManager.tick(); //气泡更新
+    }
+
+    public YSMChatBubbleManager getChatBubbleManager() {
+        return this.chatBubbleManager;
+    }
+    public static EntityDataAccessor<YsmChatBubbleDataCollection> getChatBubbleKey() {
+        return CHAT_BUBBLE;
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(CHAT_BUBBLE, YsmChatBubbleDataCollection.getEmptyCollection());
     }
 
     @Override
@@ -203,6 +229,12 @@ public class KFDBaseMob extends Monster implements IMaid, RangedAttackMob {
     @Override
     public int getExperienceReward() {
         return super.getExperienceReward() * 2;
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        super.remove(reason);
+        YSMRandomEmoji.removeState(this.getUUID());
     }
 
     protected boolean shouldAttackPlayer(LivingEntity living) {

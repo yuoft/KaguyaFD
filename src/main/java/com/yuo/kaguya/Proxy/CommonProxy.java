@@ -1,5 +1,6 @@
 package com.yuo.kaguya.Proxy;
 
+import com.yuo.kaguya.Client.Render.Mob.Bubble.YsmChatBubbleRegister;
 import com.yuo.kaguya.Config;
 import com.yuo.kaguya.Item.DanmakuDispenseBehavior;
 import com.yuo.kaguya.Item.DanmakuShotItem;
@@ -21,6 +22,7 @@ public class CommonProxy implements IProxy {
         Config.loadConfig();
         event.enqueueWork(NetWorkHandler::registerMessage);
         event.enqueueWork(this::registerDispenserBehaviors);
+        YsmChatBubbleRegister.init();
     }
 
     /**

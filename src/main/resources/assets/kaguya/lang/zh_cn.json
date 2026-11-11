@@ -257,6 +257,8 @@
 	"info.kaguya.sakuya_watch.start": "时间已经停止了!",
 	"info.kaguya.no_heal.blocked": "禁疗中，无法恢复生命",
 
+	"info.kaguya.chat_bubble.trader.want": "想要 [%s] 吗？",
+
 	"kaguya.message.login":"§b欢迎游玩本模组[辉夜姬的五难题·重置]，问题反馈§a点击此处!",
 	"kaguya.message.login0":"§ahttps://space.bilibili.com/21854371",
 

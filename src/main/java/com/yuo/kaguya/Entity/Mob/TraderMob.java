@@ -1,9 +1,14 @@
 package com.yuo.kaguya.Entity.Mob;
 
 import com.github.tartaricacid.touhoulittlemaid.init.InitSounds;
+import com.yuo.kaguya.Client.Render.Mob.Bubble.YsmItemChatBubbleData;
+import com.yuo.kaguya.Client.Render.Mob.Bubble.YsmTextChatBubbleData;
+import com.yuo.kaguya.Client.Render.Mob.YSMChatBubbleManager;
 import com.yuo.kaguya.Entity.ModEntityTypes;
 import com.yuo.kaguya.Item.ModItems;
+import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
@@ -34,6 +39,7 @@ public class TraderMob extends ModNeutralMob implements Merchant {
     @Nullable
     private Player tradingPlayer;
     private int villagerXp;
+    private int lastTradeBubbleTime = -200; // 记录上一次弹出交易气泡的时间
 
     public TraderMob(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -74,6 +80,11 @@ public class TraderMob extends ModNeutralMob implements Merchant {
                 }
             }
         }
+
+        // ✨ 新增：玩家手持交易物品时弹气泡
+        if (!this.isTrading()) {
+            checkPlayerHeldItemForBubble();
+        }
     }
 
     @Override
@@ -102,6 +113,9 @@ public class TraderMob extends ModNeutralMob implements Merchant {
         this.setTradingPlayer((Player) null);
     }
 
+    /**
+     * 是否愤怒
+     */
     public boolean isTrading() {
         return this.tradingPlayer != null;
     }
@@ -245,5 +259,51 @@ public class TraderMob extends ModNeutralMob implements Merchant {
         if (tag.contains("Offers")) {
             this.offers = new MerchantOffers(tag.getCompound("Offers"));
         }
+    }
+
+    /**
+     * 检查周围玩家手持物品，若匹配交易配方则弹出气泡
+     */
+    private void checkPlayerHeldItemForBubble() {
+        YSMChatBubbleManager bubbleManager = this.getChatBubbleManager();
+        // 如果当前已经有气泡，就不再重复添加
+        if (!bubbleManager.getChatBubbleDataCollection().isEmpty()) return;
+
+        // 检查冷却时间：如果距离上次弹出还不到 200 tick (10秒)，就不弹
+        if (this.tickCount - this.lastTradeBubbleTime < 200) return;
+
+        // 搜寻周围 6 格内的玩家
+        List<Player> players = this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(6.0));
+        for (Player player : players) {
+            ItemStack mainHand = player.getMainHandItem();
+            ItemStack offHand = player.getOffhandItem();
+
+            for (MerchantOffer offer : this.getOffers()) {
+                // 检查主手或副手是否匹配配方的输入物品
+                if (matchesInput(mainHand, offer) || matchesInput(offHand, offer)) {
+                    ItemStack output = offer.getResult();
+
+                    // 构建气泡文字，例如："想要 [物品名] 吗？"
+                    Component text = Component.translatable("info.kaguya.chat_bubble.trader.want",
+                            output.getHoverName()).withStyle(ChatFormatting.GOLD);
+                    bubbleManager.addChatBubble(YsmItemChatBubbleData.type2(output, text));
+                    // ✨ 记录本次弹出的时间
+                    this.lastTradeBubbleTime = this.tickCount;
+                    return; // 一帧只弹一个气泡即可
+                }
+            }
+        }
+    }
+
+    /**
+     * 判断玩家手中的物品是否匹配交易的输入槽
+     */
+    private boolean matchesInput(ItemStack playerStack, MerchantOffer offer) {
+        if (playerStack.isEmpty()) return false;
+        ItemStack costA = offer.getBaseCostA();
+        ItemStack costB = offer.getCostB();
+
+        // 只要玩家手持的物品与 costA 或 costB 匹配即可
+        return ItemStack.isSameItemSameTags(playerStack, costA) || (!costB.isEmpty() && ItemStack.isSameItemSameTags(playerStack, costB));
     }
 }

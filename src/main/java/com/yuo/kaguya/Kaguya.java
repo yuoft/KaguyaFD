@@ -1,11 +1,11 @@
 package com.yuo.kaguya;
 
 import com.yuo.kaguya.Block.ModBlocks;
+import com.yuo.kaguya.Client.Render.Mob.Bubble.ModEntityDataSerializers;
 import com.yuo.kaguya.Effect.ModEffects;
 import com.yuo.kaguya.Entity.ModEntityTypes;
 import com.yuo.kaguya.Item.ModItems;
 import com.yuo.kaguya.Menu.ModMenuTypes;
-import com.yuo.kaguya.NetWork.NetWorkHandler;
 import com.yuo.kaguya.Proxy.ClientProxy;
 import com.yuo.kaguya.Proxy.CommonProxy;
 import com.yuo.kaguya.Proxy.IProxy;
@@ -16,7 +16,6 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod("kaguya")
@@ -35,11 +34,12 @@ public class Kaguya {
         ModMenuTypes.MENU_TYPES.register(modEventBus);
         ModTileTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
+        ModEntityDataSerializers.SERIALIZERS.register(modEventBus);
         proxy.registerHandlers(modEventBus);
     }
 
     /*
-    元素弹幕。生物头顶气泡（女仆表情包？）
+    生物头顶气泡（女仆表情包？）
     添加更多怪物，技能，设计，掉落等个性化怪物设计。
     boss战。
     特定结构生成？

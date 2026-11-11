@@ -257,6 +257,8 @@
 	"info.kaguya.sakuya_watch.start": "Time Stop!",
 	"info.kaguya.no_heal.blocked": "During the healing ban, health cannot be restored",
 
+	"info.kaguya.chat_bubble.trader.want": "Want %s?",
+
 	"kaguya.message.login": "§bWelcome to the [Kaguya's Five Impossible Requests·Remake] mod. For issues, §aclick here!",
 	"kaguya.message.login0": "§ahttps://space.bilibili.com/21854371",
 

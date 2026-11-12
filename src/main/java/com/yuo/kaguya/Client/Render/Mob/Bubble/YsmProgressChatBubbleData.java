@@ -40,7 +40,7 @@ public class YsmProgressChatBubbleData  implements IYsmChatBubbleData {
     }
 
     public static YsmProgressChatBubbleData create(Component text, int barBackgroundColor, int barForegroundColor, double progress, boolean alignCenter) {
-        return new YsmProgressChatBubbleData(300, TYPE_2, 0, text, barBackgroundColor, barForegroundColor, progress, alignCenter);
+        return new YsmProgressChatBubbleData(120, TYPE_2, 0, text, barBackgroundColor, barForegroundColor, progress, alignCenter);
     }
 
     public int existTick() {
@@ -69,7 +69,7 @@ public class YsmProgressChatBubbleData  implements IYsmChatBubbleData {
         }
 
         public IYsmChatBubbleData readFromBuff(FriendlyByteBuf buf) {
-            return new YsmProgressChatBubbleData(300, buf.readResourceLocation(), 0, buf.readComponent(), buf.readInt(), buf.readInt(), buf.readDouble(), buf.readBoolean());
+            return new YsmProgressChatBubbleData(120, buf.readResourceLocation(), 0, buf.readComponent(), buf.readInt(), buf.readInt(), buf.readDouble(), buf.readBoolean());
         }
 
         public void writeToBuff(FriendlyByteBuf buf, IYsmChatBubbleData data) {

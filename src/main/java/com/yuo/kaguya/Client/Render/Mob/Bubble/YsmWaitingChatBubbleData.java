@@ -34,7 +34,7 @@ public class YsmWaitingChatBubbleData implements IYsmChatBubbleData {
     }
 
     public static YsmWaitingChatBubbleData create(Component text, ResourceLocation icon) {
-        return new YsmWaitingChatBubbleData(300, TYPE_2, 0, text, icon);
+        return new YsmWaitingChatBubbleData(120, TYPE_2, 0, text, icon);
     }
 
     public int existTick() {
@@ -63,7 +63,7 @@ public class YsmWaitingChatBubbleData implements IYsmChatBubbleData {
         }
 
         public IYsmChatBubbleData readFromBuff(FriendlyByteBuf buf) {
-            return new YsmWaitingChatBubbleData(300, buf.readResourceLocation(), 0, buf.readComponent(), buf.readResourceLocation());
+            return new YsmWaitingChatBubbleData(120, buf.readResourceLocation(), 0, buf.readComponent(), buf.readResourceLocation());
         }
 
         public void writeToBuff(FriendlyByteBuf buf, IYsmChatBubbleData data) {

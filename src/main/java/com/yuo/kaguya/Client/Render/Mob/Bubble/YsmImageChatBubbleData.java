@@ -36,15 +36,15 @@ public class YsmImageChatBubbleData implements IYsmChatBubbleData {
     }
 
     public static YsmImageChatBubbleData create(ResourceLocation image, int width, int height) {
-        return new YsmImageChatBubbleData(300, TYPE_2, image, width, height, 0, 0, 256, 256, 0);
+        return new YsmImageChatBubbleData(120, TYPE_2, image, width, height, 0, 0, 256, 256, 0);
     }
 
     public static YsmImageChatBubbleData create(ResourceLocation image, int width, int height, int uOffset, int vOffset) {
-        return new YsmImageChatBubbleData(300, TYPE_2, image, width, height, uOffset, vOffset, 256, 256, 0);
+        return new YsmImageChatBubbleData(120, TYPE_2, image, width, height, uOffset, vOffset, 256, 256, 0);
     }
 
     public static YsmImageChatBubbleData singleImage(ResourceLocation image, int width, int height) {
-        return new YsmImageChatBubbleData(300, TYPE_2, image, width, height, 0, 0, width, height, 0);
+        return new YsmImageChatBubbleData(120, TYPE_2, image, width, height, 0, 0, width, height, 0);
     }
 
     public static YsmImageChatBubbleData create(int existTick, ResourceLocation bg, ResourceLocation image, int width, int height, int uOffset, int vOffset, int textureWidth, int textureHeight, int priority) {
@@ -85,7 +85,7 @@ public class YsmImageChatBubbleData implements IYsmChatBubbleData {
             int textureHeight = buf.readVarInt();
             ResourceLocation bg = buf.readResourceLocation();
             ResourceLocation image = buf.readResourceLocation();
-            return new YsmImageChatBubbleData(300, bg, image, width, height, uOffset, vOffset, textureWidth, textureHeight, 0);
+            return new YsmImageChatBubbleData(120, bg, image, width, height, uOffset, vOffset, textureWidth, textureHeight, 0);
         }
 
         public void writeToBuff(FriendlyByteBuf buf, IYsmChatBubbleData data) {

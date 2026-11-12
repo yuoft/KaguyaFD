@@ -29,11 +29,11 @@ public class YsmTextChatBubbleData implements IYsmChatBubbleData {
     }
 
     public static YsmTextChatBubbleData type1(Component text) {
-        return new YsmTextChatBubbleData(300, text, TYPE_1);
+        return new YsmTextChatBubbleData(120, text, TYPE_1);
     }
 
     public static YsmTextChatBubbleData type2(Component text) {
-        return new YsmTextChatBubbleData(300, text, TYPE_2);
+        return new YsmTextChatBubbleData(120, text, TYPE_2);
     }
 
     public static YsmTextChatBubbleData create(int existTick, Component text, ResourceLocation bg, int priority) {
@@ -70,7 +70,7 @@ public class YsmTextChatBubbleData implements IYsmChatBubbleData {
         }
 
         public IYsmChatBubbleData readFromBuff(FriendlyByteBuf buf) {
-            return new YsmTextChatBubbleData(300, buf.readComponent(), buf.readResourceLocation());
+            return new YsmTextChatBubbleData(120, buf.readComponent(), buf.readResourceLocation());
         }
 
         public void writeToBuff(FriendlyByteBuf buf, IYsmChatBubbleData data) {

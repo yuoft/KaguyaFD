@@ -25,7 +25,7 @@ public class YsmEmojiChatBubbleData implements IYsmChatBubbleData {
     }
 
     public int existTick() {
-        return 300;
+        return 120;
     }
 
     public ResourceLocation id() {

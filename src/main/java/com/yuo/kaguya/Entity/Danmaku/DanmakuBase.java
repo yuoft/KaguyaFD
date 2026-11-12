@@ -1,6 +1,7 @@
 package com.yuo.kaguya.Entity.Danmaku;
 
 import com.yuo.kaguya.Effect.ModEffects;
+import com.yuo.kaguya.Entity.ModEntityTypes;
 import com.yuo.kaguya.Item.Prpo.TimeStop.TimeStopManager;
 import com.yuo.kaguya.Item.Weapon.DanmakuDamageTypes;
 import net.minecraft.core.BlockPos;
@@ -31,6 +32,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Optional;
 
 public class DanmakuBase extends ThrowableProjectile {
     public static final EntityType<DanmakuBase> TYPE = EntityType.Builder.<DanmakuBase>of(DanmakuBase::new, MobCategory.MISC)
@@ -392,6 +395,19 @@ public class DanmakuBase extends ThrowableProjectile {
                 }
             }
             default -> { }
+        }
+
+        // 移除目标一个正面效果并给露米娅回血
+        if (owner != null && owner.getType() == ModEntityTypes.RUMIA.get()) {
+            // 使用 Optional 暂存效果，避免在 stream 遍历中直接修改集合导致并发修改异常
+            Optional<MobEffectInstance> beneficialEffect = target.getActiveEffects().stream()
+                    .filter(e -> e.getEffect().isBeneficial())
+                    .findFirst();
+
+            if (beneficialEffect.isPresent()) {
+                target.removeEffect(beneficialEffect.get().getEffect());
+                owner.heal(4.0f); // 吸血
+            }
         }
     }
 

@@ -426,6 +426,22 @@ public class DanmakuShootHelper {
     }
 
     /**
+     * 水平圆环形冰弹幕（琪露诺）
+     */
+    public static void shootCirnoXZCircleDanmaku(Level level, LivingEntity living) {
+        int count = 16;
+        count = getTrueCount(count);
+        Vec3 origin = living.getEyePosition();
+        for (int i = 0; i < count; i++) {
+            Vec3 direction = getAngleVec3(i, count);
+            DanmakuBase danmaku = new DanmakuBase(level, living, DanmakuType.random(level.random), DanmakuColor.random(level.random), DanmakuElementType.ICE);
+            danmaku.setPos(origin);
+            danmaku.shoot(direction.x, direction.y, direction.z, VAL_DEF, INA_DEF);
+            addEntityAndSound(level, living, danmaku);
+        }
+    }
+
+    /**
      * 水平圆环形弹幕（以玩家为中心向外发射）
      */
     public static void shootXZCircleDanmaku(Level level, LivingEntity living, int count, float vel, float ina, DanmakuType type, DanmakuElementType elementType) {

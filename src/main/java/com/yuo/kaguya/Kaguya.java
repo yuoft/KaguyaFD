@@ -1,6 +1,7 @@
 package com.yuo.kaguya;
 
 import com.yuo.kaguya.Block.ModBlocks;
+import com.yuo.kaguya.Client.ModSounds;
 import com.yuo.kaguya.Client.Render.Mob.Bubble.ModEntityDataSerializers;
 import com.yuo.kaguya.Effect.ModEffects;
 import com.yuo.kaguya.Entity.ModEntityTypes;
@@ -35,6 +36,7 @@ public class Kaguya {
         ModTileTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
         ModEntityDataSerializers.SERIALIZERS.register(modEventBus);
+        ModSounds.SOUNDS.register(modEventBus);
         proxy.registerHandlers(modEventBus);
     }
 

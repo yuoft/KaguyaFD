@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
-//灵梦
+/** 博丽灵梦 (Reimu) - 乐园的巫女*/
 public class HakureiReimu extends KFDBaseMob {
     public HakureiReimu(EntityType<? extends Monster> type, Level level) {
         super(type, level);

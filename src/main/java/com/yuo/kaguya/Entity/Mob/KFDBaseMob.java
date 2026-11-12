@@ -3,6 +3,7 @@ package com.yuo.kaguya.Entity.Mob;
 import com.github.tartaricacid.touhoulittlemaid.api.entity.IMaid;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.init.InitSounds;
+import com.yuo.kaguya.Client.ModSounds;
 import com.yuo.kaguya.Client.Render.Mob.YSMChatBubbleManager;
 import com.yuo.kaguya.Client.Render.Mob.YSMRandomEmoji;
 import com.yuo.kaguya.Client.Render.Mob.Bubble.YsmChatBubbleDataCollection;
@@ -21,7 +22,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
@@ -72,9 +72,12 @@ public class KFDBaseMob extends Monster implements IMaid, RangedAttackMob {
         this.chatBubbleManager.tick(); //气泡更新
     }
 
+    /** 获取气泡管理器 */
     public YSMChatBubbleManager getChatBubbleManager() {
         return this.chatBubbleManager;
     }
+
+    /** 获取气泡ID */
     public static EntityDataAccessor<YsmChatBubbleDataCollection> getChatBubbleKey() {
         return CHAT_BUBBLE;
     }
@@ -133,19 +136,18 @@ public class KFDBaseMob extends Monster implements IMaid, RangedAttackMob {
     }
 
     @Nullable
+    @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        if (damageSourceIn.is(DamageTypeTags.IS_FIRE)) {
-            return InitSounds.MAID_HURT_FIRE.get();
-        } else if (damageSourceIn.getEntity() instanceof Player) {
-            return InitSounds.MAID_PLAYER.get();
+       if (damageSourceIn.getEntity() instanceof Player) {
+            return ModSounds.HURT_PLAYER.get(); // 玩家打它
         } else {
-            return InitSounds.MAID_HURT.get();
+            return ModSounds.HURT.get(); // 其他伤害
         }
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return InitSounds.MAID_DEATH.get();
+        return ModSounds.DEATH.get();
     }
 
     @Override
@@ -160,6 +162,8 @@ public class KFDBaseMob extends Monster implements IMaid, RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity target, float distanceFactor) {
+        if (random.nextDouble() < 0.35f) this.playSound(ModSounds.ATTACK.get(), 1.0F, 1.0F);
+
         float damageBase = 1.0F;
         Level level = this.level();
         Difficulty difficulty = target.level().getDifficulty();
@@ -218,11 +222,6 @@ public class KFDBaseMob extends Monster implements IMaid, RangedAttackMob {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean b) {
         super.dropCustomDeathLoot(source, looting, b);
-        if (this.getType() == ModEntityTypes.CIRNO.get()){
-            if (random.nextDouble() < 0.2 + looting * 0.05)
-                this.spawnAtLocation(ModItems.icicleSword.get(), 1);
-        }
-
         this.spawnAtLocation(ModItems.danmakuMaterial.get(), Mth.randomBetweenInclusive(random, 8, 32));
     }
 

@@ -1,30 +1,53 @@
 {
-	"masterspark":{
-		"category": "master",
-		"sounds":[
-				"thkaguyamod:masterspark"
+	"attack": {
+		"category": "neutral",
+		"sounds": [
+			"kaguya:attack1",
+			"kaguya:attack2",
+			"kaguya:attack3",
+			"kaguya:attack4",
+			"kaguya:attack5",
+			"kaguya:attack6",
+			"kaguya:attack7"
 		]
 	},
-	
-	"spellcard":{
-		"category": "master",
-		"sounds":[
-				"thkaguyamod:spellcard"
+	"death": {
+		"category": "neutral",
+		"sounds": [
+			"kaguya:death1",
+			"kaguya:death2"
 		]
 	},
-	
-	"sukima":{
-		"category": "master",
-		"sounds":[
-				"thkaguyamod:sukima"
+	"hurt": {
+		"category": "neutral",
+		"sounds": [
+			"kaguya:hurt1",
+			"kaguya:hurt2",
+			"kaguya:hurt3",
+			"kaguya:hurt4",
+			"kaguya:hurt5",
+			"kaguya:hurt6",
+			"kaguya:hurt7",
+			"kaguya:hurt8",
+			"kaguya:hurt9"
 		]
 	},
-
-	"down":{
-		"category": "master",
-		"sounds":[
-				"thkaguyamod:down"
+	"hurt_player": {
+		"category": "player",
+		"sounds": [
+			"kaguya:hurt_player1",
+			"kaguya:hurt_player2",
+			"kaguya:hurt_player3",
+			"kaguya:hurt_player4",
+			"kaguya:hurt_player5",
+			"kaguya:hurt_player6",
+			"kaguya:hurt_player7"
+		]
+	},
+	"item_get": {
+		"category": "neutral",
+		"sounds": [
+			"kaguya:item_get1"
 		]
 	}
 }
-	

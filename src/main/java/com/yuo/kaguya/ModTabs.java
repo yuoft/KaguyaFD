@@ -1,8 +1,8 @@
 package com.yuo.kaguya;
 
-import com.yuo.kaguya.Item.*;
-import com.yuo.kaguya.Item.Food.KaguyaFood;
-import com.yuo.kaguya.Item.Prpo.Hisyaku;
+import com.yuo.kaguya.item.*;
+import com.yuo.kaguya.item.food.KaguyaFood;
+import com.yuo.kaguya.item.prpo.Hisyaku;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;

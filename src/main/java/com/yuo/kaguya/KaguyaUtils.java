@@ -1,7 +1,7 @@
 package com.yuo.kaguya;
 
-import com.yuo.kaguya.Entity.BeamLaserEntity;
-import com.yuo.kaguya.Entity.Danmaku.DanmakuColor;
+import com.yuo.kaguya.entity.BeamLaserEntity;
+import com.yuo.kaguya.entity.danmaku.DanmakuColor;
 import net.minecraft.ResourceLocationException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -11,7 +11,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;

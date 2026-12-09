@@ -1,10 +1,6 @@
 package com.yuo.kaguya;
 
-import com.yuo.kaguya.Item.Prpo.NazrinPendulum;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.yuo.kaguya.item.prpo.NazrinPendulum;
 import net.minecraftforge.common.ForgeConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;

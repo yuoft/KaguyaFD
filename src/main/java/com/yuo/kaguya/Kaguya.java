@@ -1,16 +1,16 @@
 package com.yuo.kaguya;
 
-import com.yuo.kaguya.Block.ModBlocks;
-import com.yuo.kaguya.Client.ModSounds;
-import com.yuo.kaguya.Client.Render.Mob.Bubble.ModEntityDataSerializers;
-import com.yuo.kaguya.Effect.ModEffects;
-import com.yuo.kaguya.Entity.ModEntityTypes;
-import com.yuo.kaguya.Item.ModItems;
-import com.yuo.kaguya.Menu.ModMenuTypes;
-import com.yuo.kaguya.Proxy.ClientProxy;
-import com.yuo.kaguya.Proxy.CommonProxy;
-import com.yuo.kaguya.Proxy.IProxy;
-import com.yuo.kaguya.Tile.ModTileTypes;
+import com.yuo.kaguya.block.ModBlocks;
+import com.yuo.kaguya.client.ModSounds;
+import com.yuo.kaguya.client.render.mob.Bubble.ModEntityDataSerializers;
+import com.yuo.kaguya.effect.ModEffects;
+import com.yuo.kaguya.entity.ModEntityTypes;
+import com.yuo.kaguya.item.ModItems;
+import com.yuo.kaguya.menu.ModMenuTypes;
+import com.yuo.kaguya.proxy.ClientProxy;
+import com.yuo.kaguya.proxy.CommonProxy;
+import com.yuo.kaguya.proxy.IProxy;
+import com.yuo.kaguya.tile.ModTileTypes;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.ModList;
@@ -41,8 +41,7 @@ public class Kaguya {
     }
 
     /*
-    生物头顶气泡（女仆表情包？）
-    添加更多怪物，技能，设计，掉落等个性化怪物设计。
+    冰剑对geoko模型生物bug。掉落女仆卡片？
     boss战。
     特定结构生成？
      */

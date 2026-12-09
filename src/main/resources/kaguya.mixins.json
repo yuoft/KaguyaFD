@@ -1,9 +1,9 @@
 {
   "required": true,
-  "package": "com.yuo.kaguya.Mixin",
+  "package": "com.yuo.kaguya.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "kaguya.refmap.json",
-  "plugin": "com.yuo.kaguya.Mixin.MixinPlugin",
+  "plugin": "com.yuo.kaguya.mixin.MixinPlugin",
   "mixins": [
     "AbstractArrowFreezeMixin",
     "AbstractHurtingProjectileFreezeMixin",

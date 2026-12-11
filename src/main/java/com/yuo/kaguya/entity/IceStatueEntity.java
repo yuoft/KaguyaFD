@@ -8,10 +8,12 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -30,7 +32,7 @@ public class IceStatueEntity extends LivingEntity {
     private static final EntityDataAccessor<Float> TRAPPED_ENTITY_SCALE = SynchedEntityData.defineId(IceStatueEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> CRACK_AMOUNT = SynchedEntityData.defineId(IceStatueEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FROZEN_TIME = SynchedEntityData.defineId(IceStatueEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<String> MAID_MODEL_ID = SynchedEntityData.defineId(IceStatueEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Integer> SLIME_SIZE = SynchedEntityData.defineId(IceStatueEntity.class, EntityDataSerializers.INT);
 
     private LivingEntity target;
     private EntityDimensions frozenSize = EntityDimensions.fixed(0.5F, 0.5F);
@@ -50,32 +52,33 @@ public class IceStatueEntity extends LivingEntity {
 
     /**
      * 从原实体创建冰冻雕像
-     * @param parent   被冰冻的实体
+     * @param target   被冰冻的实体
      * @param duration 冰冻持续时间（刻），-1 表示永久
      */
-    public static IceStatueEntity buildFrozenStatue(LivingEntity parent, int duration, String modelId) {
-        IceStatueEntity statue = ModEntityTypes.FROZEN_STATUE.get().create(parent.level());
+    public static IceStatueEntity buildFrozenStatue(LivingEntity target, int duration) {
+        IceStatueEntity statue = ModEntityTypes.FROZEN_STATUE.get().create(target.level());
         CompoundTag entityTag = new CompoundTag();
 
         try {
-            if (!(parent instanceof Player)) {
-                parent.saveWithoutId(entityTag);
+            if (!(target instanceof Player)) {
+                target.saveWithoutId(entityTag);
             }
         } catch (Exception e) {
             System.out.println("Failed to save entity data: " + e);
         }
         if (statue == null) return null;
 
-        statue.setTarget(parent);
+        statue.setTarget(target);
         statue.setTrappedTag(entityTag);
-        statue.setTrappedEntityTypeString(ForgeRegistries.ENTITY_TYPES.getKey(parent.getType()).toString());
-        statue.setTrappedEntityWidth(parent.getBbWidth());
-        statue.setTrappedHeight(parent.getBbHeight());
-        statue.setTrappedScale(parent.getScale());
+        statue.setTrappedEntityTypeString(ForgeRegistries.ENTITY_TYPES.getKey(target.getType()).toString());
+        statue.setTrappedEntityWidth(target.getBbWidth());
+        statue.setTrappedHeight(target.getBbHeight());
+        statue.setTrappedScale(target.getScale());
         statue.setCrackAmount(0);
         statue.setFrozenTime(duration);
-        if (!"".equals(modelId)) {
-            statue.setMaidModelId(modelId);
+
+        if (target instanceof Slime slime){
+            statue.setSlimeSize(slime.getSize());
         }
 
         // 设置冰块的生命值
@@ -83,17 +86,17 @@ public class IceStatueEntity extends LivingEntity {
             statue.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0);
             statue.setHealth(20.0f);
         } else {               // 限时冰块，继承原实体的生命值
-            double maxHealth = parent.getMaxHealth();
-            double currentHealth = parent.getHealth();
+            double maxHealth = target.getMaxHealth();
+            double currentHealth = target.getHealth();
             statue.getAttribute(Attributes.MAX_HEALTH).setBaseValue(maxHealth);
             statue.setHealth((float) currentHealth);
         }
 
-        statue.setPos(parent.getX(), parent.getY(), parent.getZ());
-        statue.setYRot(parent.getYRot());
-        statue.setXRot(parent.getXRot());
-        statue.yBodyRot = parent.yBodyRot;
-        statue.yHeadRot = parent.yHeadRot;
+        statue.setPos(target.getX(), target.getY(), target.getZ());
+        statue.setYRot(target.getYRot());
+        statue.setXRot(target.getXRot());
+        statue.yBodyRot = target.yBodyRot;
+        statue.yHeadRot = target.yHeadRot;
 
         return statue;
     }
@@ -123,7 +126,7 @@ public class IceStatueEntity extends LivingEntity {
 
         if (!level().isClientSide) {
             int remaining = getFrozenTime();
-            if (remaining > 0) {
+            if (remaining >= 0) {
                 setFrozenTime(remaining - 1);
                 if (getFrozenTime() == 0) {
                     // 时间到，自然融化，恢复原实体
@@ -133,8 +136,11 @@ public class IceStatueEntity extends LivingEntity {
                 }
             }
 
-            // 生命值归零时破碎（已在hurt中处理，此处再检查一次）
-            if (this.getHealth() <= 0 || this.getCrackAmount() >= 10) {
+            if (this.getCrackAmount() >= 10) //被敲碎则降至半滴血
+                this.setHealth(0.5f);
+
+            // 生命值归零时破碎
+            if (this.getHealth() <= 0.5f) {
                 if (this.getFrozenTime() > 0) { // 限时冰块破碎时恢复实体
                     restoreOriginalEntity();
                 }
@@ -214,7 +220,7 @@ public class IceStatueEntity extends LivingEntity {
         this.entityData.define(TRAPPED_ENTITY_SCALE, 1F);
         this.entityData.define(CRACK_AMOUNT, 0);
         this.entityData.define(FROZEN_TIME, -1);
-        this.entityData.define(MAID_MODEL_ID, "");
+        this.entityData.define(SLIME_SIZE, 1);
     }
 
     @Override
@@ -234,14 +240,9 @@ public class IceStatueEntity extends LivingEntity {
         this.setHealth(newHealth);
 
         // 更新裂纹等级（0-10）
-        int crack = (int) ((1 - newHealth / this.getMaxHealth()) * 10);
-        crack = Math.min(10, Math.max(0, crack));
-        this.setCrackAmount(crack);
+        addCrackAmount();
 
-        // 播放受击效果
         this.playSound(SoundEvents.GLASS_HIT, 1.0F, 1.0F);
-
-        // 如果生命值归零，破碎逻辑将在 tick() 中处理
         return true;
     }
 
@@ -323,10 +324,14 @@ public class IceStatueEntity extends LivingEntity {
         return this.entityData.get(CRACK_AMOUNT);
     }
 
+    /** 增加裂纹*/
+    public void addCrackAmount(){
+        setCrackAmount(getCrackAmount() + 1);
+    }
+
+    /** 0 - 10*/
     public void setCrackAmount(int amount) {
-        if (this.getFrozenTime() > 0)
-            amount = 0;
-        this.entityData.set(CRACK_AMOUNT, Math.min(10, Math.max(0, amount)));
+        this.entityData.set(CRACK_AMOUNT, Mth.clamp(amount, 0, 10));
     }
 
     public int getFrozenTime() {
@@ -337,12 +342,12 @@ public class IceStatueEntity extends LivingEntity {
         this.entityData.set(FROZEN_TIME, ticks);
     }
 
-    public String getMaidModelId() {
-        return this.entityData.get(MAID_MODEL_ID);
+    public int getSlimeSize(){
+        return this.entityData.get(SLIME_SIZE);
     }
 
-    public void setMaidModelId(String id) {
-        this.entityData.set(MAID_MODEL_ID, id);
+    public void setSlimeSize(int size) {
+        this.entityData.set(SLIME_SIZE, size);
     }
 
     @Override
@@ -355,7 +360,6 @@ public class IceStatueEntity extends LivingEntity {
         tag.putString("FrozenEntityType", this.getTrappedEntityTypeString());
         tag.put("FrozenEntityTag", this.getTrappedTag());
         tag.putInt("FrozenTime", this.getFrozenTime());
-        tag.putString("MaidModelId", this.getMaidModelId());
     }
 
     @Override
@@ -370,7 +374,6 @@ public class IceStatueEntity extends LivingEntity {
             this.setTrappedTag(tag.getCompound("FrozenEntityTag"));
         }
         this.setFrozenTime(tag.getInt("FrozenTime"));
-        this.setMaidModelId(tag.getString("MaidModelId"));
     }
 
     @Override

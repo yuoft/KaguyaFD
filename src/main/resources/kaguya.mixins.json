@@ -8,6 +8,7 @@
     "AbstractArrowFreezeMixin",
     "AbstractHurtingProjectileFreezeMixin",
     "FlowingFluidMixin",
+    "GeckoMaidEntityAnimationMixin",
     "HopperFreezeMixin",
     "LevelChunkBlockEntityTickMixin",
     "LightBoltRenderMixin",

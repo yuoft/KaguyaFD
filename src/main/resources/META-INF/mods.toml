@@ -26,3 +26,9 @@ description='''${mod_description}'''
     versionRange="[1.5.0,)"
     ordering="AFTER"
     side="BOTH"
+[[dependencies.kaguya]]
+    modId = "geckolib"
+    mandatory = false
+    versionRange = "[4.0.0,)"
+    ordering = "AFTER"
+    side = "BOTH"

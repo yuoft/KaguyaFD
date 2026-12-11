@@ -31,5 +31,10 @@ public class NetWorkHandler {
                 TimeStopPacket::toBytes,
                 TimeStopPacket::new,
                 TimeStopPacket::handler);
+        INSTANCE.registerMessage(nextID(),
+                MaidFrozenSyncPacket.class,
+                MaidFrozenSyncPacket::toBytes,
+                MaidFrozenSyncPacket::new,
+                MaidFrozenSyncPacket::handle);
     }
 }

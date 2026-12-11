@@ -76,7 +76,7 @@ public class Cirno extends KFDBaseMob {
                     modelId = maid.getModelId();
                 }
 
-                IceStatueEntity iceStatue = IceStatueEntity.buildFrozenStatue(livingTarget, freezeDuration, modelId);
+                IceStatueEntity iceStatue = IceStatueEntity.buildFrozenStatue(livingTarget, freezeDuration);
 
                 // 移除被攻击的怪物
                 if (target instanceof Player player){

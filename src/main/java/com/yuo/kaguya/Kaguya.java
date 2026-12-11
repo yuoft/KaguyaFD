@@ -22,8 +22,9 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @Mod("kaguya")
 public class Kaguya {
 	public static final String MOD_ID = "kaguya";
+    public static final String ID_GECKO_LIB = "geckolib";
     public static final IProxy proxy = DistExecutor.safeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
-	@SuppressWarnings("removal")
+    @SuppressWarnings("removal")
     public Kaguya() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SERVER_CONFIG); //配置文件
         final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -41,7 +42,8 @@ public class Kaguya {
     }
 
     /*
-    冰剑对geoko模型生物bug。掉落女仆卡片？
+    配置项？可视化配置？
+    掉落女仆卡片？
     boss战。
     特定结构生成？
      */
@@ -52,7 +54,7 @@ public class Kaguya {
      * @param modId 模组id
      * @return 存在 true
      */
-    private boolean checkMod(String modId){
+    public static boolean checkMod(String modId){
         return ModList.get().isLoaded(modId);
     }
 }

@@ -1,6 +1,7 @@
 package com.yuo.kaguya.item.weapon;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.entity.IceStatueEntity;
 import com.yuo.kaguya.item.KaguyaWeapon;
 import com.yuo.kaguya.network.MaidFrozenSyncPacket;
@@ -24,7 +25,6 @@ public class IceSword extends KaguyaWeapon {
     public static final String KEY_POS_X = "KaguyaFrozenX";
     public static final String KEY_POS_Y = "KaguyaFrozenY";
     public static final String KEY_POS_Z = "KaguyaFrozenZ";
-    private static final int FREEZE_TIME = 200;
 
     public IceSword() {
         super(Tiers.DIAMOND, -3, new Properties().durability(30));
@@ -52,7 +52,7 @@ public class IceSword extends KaguyaWeapon {
         }
 
         // === 其他实体：保留原有 IceStatueEntity 逻辑 ===
-        IceStatueEntity iceStatue = IceStatueEntity.buildFrozenStatue(target, FREEZE_TIME);
+        IceStatueEntity iceStatue = IceStatueEntity.buildFrozenStatue(target, KFDConfig.SERVER.frozenTime.get() * 20);
         if (iceStatue == null) return super.hurtEnemy(stack, target, owner);
 
         if (target instanceof Player player) {
@@ -71,11 +71,11 @@ public class IceSword extends KaguyaWeapon {
     }
 
     /** 设置女仆冻结后数据*/
-    private void setMaidFrozen(EntityMaid maid) {
+    public static void setMaidFrozen(EntityMaid maid) {
         CompoundTag data = maid.getPersistentData();
         // 若已处于冻结状态，重复命中视为"加深裂纹"（可选，这里默认刷新时间）
         data.putBoolean(KEY_FROZEN, true);
-        data.putInt(KEY_FROZEN_TIME, FREEZE_TIME);
+        data.putInt(KEY_FROZEN_TIME, KFDConfig.SERVER.frozenTime.get() * 20);
         data.putInt(KEY_CRACK_AMOUNT, 0);
         // 记录冻结位置，tick 处理器会持续锁定
         data.putDouble(KEY_POS_X, maid.getX());

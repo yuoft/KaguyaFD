@@ -1,5 +1,6 @@
 package com.yuo.kaguya.item.prpo;
 
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.item.KaguyaPrpo;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -58,11 +59,12 @@ public class CursedDecoyDoll extends KaguyaPrpo {
                 wolf.setCustomNameVisible(true);
 
                 // ── 4. 属性 ×5 ──
-                multiplyAttribute(wolf, Attributes.MAX_HEALTH, 5.0);
-                multiplyAttribute(wolf, Attributes.ATTACK_DAMAGE, 5.0);
+                int rate = KFDConfig.SERVER.dollWolfRate.get();
+                multiplyAttribute(wolf, Attributes.MAX_HEALTH, rate);
+                multiplyAttribute(wolf, Attributes.ATTACK_DAMAGE, rate);
                 multiplyAttribute(wolf, Attributes.MOVEMENT_SPEED, 1.2);
                 multiplyAttribute(wolf, Attributes.FOLLOW_RANGE, 2.0);
-                multiplyAttribute(wolf, Attributes.ARMOR, 5.0);
+                multiplyAttribute(wolf, Attributes.ARMOR, rate);
                 // 生命值拉满（MAX_HEALTH 修改后需手动 setHealth）
                 wolf.setHealth(wolf.getMaxHealth());
                 level.addFreshEntity(wolf);

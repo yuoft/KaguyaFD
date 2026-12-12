@@ -84,9 +84,8 @@ repositories {
         name = 'Favouriteless Maven'
         url 'https://maven.favouriteless.net/releases'
     }
-    // flatDir {
-    //     dir 'libs'
-    // }
+
+    maven { url "https://maven.shedaniel.me/" }
 }
 
 dependencies {
@@ -95,13 +94,16 @@ dependencies {
     implementation fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
     implementation fg.deobf("curse.maven:touhou-little-maid-355044:${tlm_id}")
 
+    compileOnly fg.deobf("curse.maven:geckolib-388172:${gecko_id}")
+    compileOnly fg.deobf("me.shedaniel.cloth:cloth-config-forge:${cc_api_ver}")
+
     runtimeOnly fg.deobf("curse.maven:avaritia-endless-624491:${ae_id}")
 //    runtimeOnly fg.deobf("curse.maven:farmers-delight-398521:${fd_id}")
 //    runtimeOnly fg.deobf("curse.maven:youkais-homecoming-957437:${home_id}")
     runtimeOnly fg.deobf("curse.maven:jade-324717:${jade_id}")
-    compileOnly fg.deobf("curse.maven:geckolib-388172:${gecko_id}")
     runtimeOnly fg.deobf("curse.maven:geckolib-388172:${gecko_id}")
     runtimeOnly fg.deobf("curse.maven:legendary-creatures-837157:${lc_id}")
+    runtimeOnly fg.deobf("me.shedaniel.cloth:cloth-config-forge:${cc_api_ver}")
 
     annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
 }

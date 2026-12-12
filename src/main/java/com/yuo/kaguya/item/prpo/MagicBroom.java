@@ -1,5 +1,6 @@
 package com.yuo.kaguya.item.prpo;
 
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.item.KaguyaPrpo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -56,7 +57,7 @@ public class MagicBroom extends KaguyaPrpo {
             }
 
             // 以 center 为中心构建 5x3x5 区域
-            int half = 2;
+            int half = KFDConfig.SERVER.breakBlockDistance.get();
             int cx = (int) Math.floor(center.x);
             int cy = (int) Math.floor(center.y);
             int cz = (int) Math.floor(center.z);

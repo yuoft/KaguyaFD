@@ -1,5 +1,6 @@
 package com.yuo.kaguya.entity.danmaku;
 
+import com.yuo.kaguya.config.KFDConfig;
 import net.minecraft.util.RandomSource;
 
 public enum DanmakuType {
@@ -79,7 +80,7 @@ public enum DanmakuType {
     }
 
     public float getDamage() {
-        return damage;
+        return (float) (damage * KFDConfig.SERVER.danmakuBaseDamageRate.get());
     }
 
     public static DanmakuType getType(String name) {

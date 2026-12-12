@@ -1,6 +1,8 @@
 package com.yuo.kaguya.proxy;
 
+import com.yuo.kaguya.Kaguya;
 import com.yuo.kaguya.client.screen.DanmakuCraftScreen;
+import com.yuo.kaguya.config.MenuCompat;
 import com.yuo.kaguya.item.ModItems;
 import com.yuo.kaguya.item.prpo.Hisyaku;
 import com.yuo.kaguya.item.prpo.TimeStop.SakuyaWatch;
@@ -22,6 +24,8 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void registerHandlers(IEventBus modBus) {
         super.registerHandlers(modBus);
+        if (Kaguya.checkMod(Kaguya.ID_CC_API))
+            MenuCompat.registerModsPage();
         modBus.addListener(this::clientSetup);
     }
 

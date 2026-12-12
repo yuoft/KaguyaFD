@@ -1,5 +1,6 @@
 package com.yuo.kaguya.item.prpo;
 
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.item.KaguyaWeapon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,7 +61,7 @@ public class WallPassingChisel extends KaguyaWeapon {
     }
 
     private BlockPos getPlayerTpPos(Level level, BlockPos pos, Direction direction) {
-        int maxDis = 15;
+        int maxDis = KFDConfig.SERVER.pierceWallDistance.get();
         for (int i = 0; i < maxDis; i++) {
             BlockPos relative = pos.relative(direction, i + 1);
             if (isAirOrNoSolid(level, relative)) {

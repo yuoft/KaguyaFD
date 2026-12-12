@@ -1,17 +1,17 @@
-package com.yuo.kaguya;
+package com.yuo.kaguya.config;
 
+import com.yuo.kaguya.Kaguya;
 import com.yuo.kaguya.item.prpo.NazrinPendulum;
 import net.minecraftforge.common.ForgeConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class Config {
+public class KFDConfig {
     public static ForgeConfigSpec SERVER_CONFIG;
     public static ServerConfig SERVER;
     private static final Logger LOGGER = LogManager.getLogger(Kaguya.MOD_ID);
@@ -27,7 +27,7 @@ public class Config {
     public static Set<String> customOreColors = new HashSet<>();
 
     public static void loadConfig(){
-        getCustomSingularities(SERVER.custonOreColors.get(), customOreColors);
+        getCustomOreColors(SERVER.customOreColors.get(), customOreColors);
     }
 
 
@@ -36,7 +36,7 @@ public class Config {
      * @param list 字符串列表
      * @param set 颜色集合
      */
-    private static void getCustomSingularities(List<? extends String> list, Set<String> set){
+    private static void getCustomOreColors(List<? extends String> list, Set<String> set){
         int size = list.size();
         if (size == 0) return;
         if (size % 2 != 0){
@@ -74,33 +74,4 @@ public class Config {
         }
         return false;
     }
-
-    public static class ServerConfig{
-
-        public final ForgeConfigSpec.ConfigValue<List<? extends String>> custonOreColors; //自定义矿石颜色
-
-        public ServerConfig(ForgeConfigSpec.Builder builder){
-            builder.comment("Custom ore color.For matching with ore perspective" +
-                    " eg:[{\"name:silver_ore\",\"color:0x112233\"},{...}]").push("oreColors");
-            this.custonOreColors = buildConfig(builder, "Custom Ore Color List", "Custom ore outline color list");
-            builder.pop();
-        }
-    }
-
-    private static ForgeConfigSpec.BooleanValue buildBoolean(ForgeConfigSpec.Builder builder, String name, boolean defaultValue, String comment){
-        return builder.comment(comment).translation(name).define(name, defaultValue);
-    }
-
-    private static ForgeConfigSpec.IntValue buildInt(ForgeConfigSpec.Builder builder, String name, int defaultValue, int min, int max, String comment){
-        return builder.comment(comment).translation(name).defineInRange(name, defaultValue, min, max);
-    }
-
-    private static ForgeConfigSpec.DoubleValue buildDouble(ForgeConfigSpec.Builder builder, String name, double defaultValue, double min, double max, String comment){
-        return builder.comment(comment).translation(name).defineInRange(name, defaultValue, min, max);
-    }
-
-    private static ForgeConfigSpec.ConfigValue<List<? extends String>> buildConfig(ForgeConfigSpec.Builder builder, String name, String comment){
-        return builder.comment(comment).translation(name).defineList(name, Collections.emptyList(), s -> s instanceof String && KaguyaUtils.tayParse((String) s) != null);
-    }
-
 }

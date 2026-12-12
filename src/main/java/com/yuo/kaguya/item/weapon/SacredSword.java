@@ -1,5 +1,6 @@
 package com.yuo.kaguya.item.weapon;
 
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.item.KaguyaWeapon;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -23,7 +24,7 @@ public class SacredSword extends KaguyaWeapon {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide() && player.isCrouching()) {
             ItemStack stack = player.getItemInHand(hand);
-            AABB deflate = player.getBoundingBox().deflate(10);
+            AABB deflate = player.getBoundingBox().deflate(KFDConfig.SERVER.livingMarkDistance.get());
             for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, deflate)) {
                 living.setGlowingTag(true);
                 living.setCustomName(living.getDisplayName());

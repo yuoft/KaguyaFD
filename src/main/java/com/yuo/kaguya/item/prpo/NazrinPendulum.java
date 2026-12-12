@@ -1,5 +1,8 @@
 package com.yuo.kaguya.item.prpo;
 
+import com.google.common.collect.ImmutableList;
+import com.google.gson.*;
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.event.OutLineEvent;
 import com.yuo.kaguya.item.KaguyaPrpo;
 import net.minecraft.core.BlockPos;
@@ -15,6 +18,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -24,6 +28,8 @@ import java.util.stream.Stream;
 public class NazrinPendulum extends KaguyaPrpo {
     // 矿石颜色映射表
     public static final Map<String, Integer> ORE_COLORS = new HashMap<>();
+    /** 上一次已解析的配置内容快照，null 表示从未解析过 */
+    private static volatile ImmutableList<String> lastOreColorConfig = null;
 
     static {
         // 初始化颜色映射
@@ -33,8 +39,9 @@ public class NazrinPendulum extends KaguyaPrpo {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         BlockPos centerPos = player.getOnPos();
-        int box = 16; //矿物透视范围
+        int box = KFDConfig.SERVER.oreLightDistance.get(); //矿物透视范围
         AABB aabb = new AABB(centerPos.offset(-box, -box, -box), centerPos.offset(box, box, box));
+        refreshOreColors();
 
         if (!level.isClientSide) {
             Stream<BlockPos> posStream = BlockPos.betweenClosedStream(aabb);
@@ -43,7 +50,7 @@ public class NazrinPendulum extends KaguyaPrpo {
                         BlockState state = level.getBlockState(pos);
                         if (isOre(state)) {
                             int color = getColorForOre(state);
-                            OutLineEvent.addHighlightBlock(pos, color, 1.0f, 20 * 1000);
+                            OutLineEvent.addHighlightBlock(pos, color, 1.0f, KFDConfig.SERVER.oreLightTime.get() * 1000);
                         }
                     });
         }
@@ -143,5 +150,81 @@ public class NazrinPendulum extends KaguyaPrpo {
     private String getBlockId(BlockState state) {
         ResourceLocation registryName = ForgeRegistries.BLOCKS.getKey(state.getBlock());
         return registryName != null ? registryName.toString() : "";
+    }
+
+    /** 根据配置文件重新写入颜色表（在默认表基础上覆盖 / 新增，不清空） */
+    private static void refreshOreColors() {
+        List<String> current = KFDConfig.SERVER.customOreColors.get();
+        if (current == null || current.isEmpty()) return;
+
+        // 内容完全一致 → 跳过解析
+        if (lastOreColorConfig != null && lastOreColorConfig.equals(current)) {
+            return;
+        }
+
+        // 先记录快照，避免解析过程中配置被改导致不一致
+        lastOreColorConfig = ImmutableList.copyOf(current);
+
+        for (String line : current) {
+            if (line == null || line.isBlank()) continue;
+
+            String input = line.trim();
+            try {
+                if (input.startsWith("[")) {
+                    // 整个字符串是一个 JSON 数组：[{"name":"...","color":"..."}, ...]
+                    JsonArray array = JsonParser.parseString(input).getAsJsonArray();
+                    for (JsonElement element : array) {
+                        putOreColorFromJson(element);
+                    }
+                } else if (input.startsWith("{")) {
+                    // 单个 JSON 对象：{"name":"...","color":"..."}
+                    putOreColorFromJson(JsonParser.parseString(input));
+                }
+            } catch (JsonParseException e) {
+                // 一行写错不影响其他行
+                System.err.println("[Kaguya] Invalid ore color JSON: " + line);
+            }
+        }
+    }
+
+    /** 解析单个 {"name":"...","color":"..."} 对象并写入颜色表 */
+    private static void putOreColorFromJson(JsonElement element) {
+        if (element == null || !element.isJsonObject()) return;
+
+        JsonObject obj = element.getAsJsonObject();
+        if (!obj.has("name") || !obj.has("color")) {
+            System.err.println("[Kaguya] Ore color entry missing 'name' or 'color': " + obj);
+            return;
+        }
+
+        String name = obj.get("name").getAsString().trim();
+        String colorStr = obj.get("color").getAsString().trim();
+
+        if (name.isEmpty()) return;
+
+        // 没写命名空间的，默认补 minecraft:
+        // 例如 "silver_ore" -> "minecraft:silver_ore"
+        // 模组方块必须写全 "modid:xxx"，否则匹配不到
+        if (!name.contains(":")) {
+            name = "minecraft:" + name;
+        }
+
+        try {
+            ORE_COLORS.put(name, parseHexColor(colorStr));
+        } catch (NumberFormatException e) {
+            System.err.println("[Kaguya] Invalid color '" + colorStr + "' for ore '" + name + "'");
+        }
+    }
+
+    /** 解析十六进制颜色：支持 "0xRRGGBB" / "#RRGGBB" / "RRGGBB" / 8 位 "AARRGGBB" */
+    private static int parseHexColor(String colorStr) {
+        String s = colorStr;
+        if (s.startsWith("0x") || s.startsWith("0X")) {
+            s = s.substring(2);
+        } else if (s.startsWith("#")) {
+            s = s.substring(1);
+        }
+        // parseUnsignedInt 能正确处理大于 Integer.MAX_VALUE 的 8 位颜色
+        return Integer.parseUnsignedInt(s, 16);
     }
 }

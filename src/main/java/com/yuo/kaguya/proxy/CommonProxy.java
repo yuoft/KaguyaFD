@@ -1,7 +1,7 @@
 package com.yuo.kaguya.proxy;
 
 import com.yuo.kaguya.client.render.mob.Bubble.YsmChatBubbleRegister;
-import com.yuo.kaguya.Config;
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.item.DanmakuDispenseBehavior;
 import com.yuo.kaguya.item.DanmakuShotItem;
 import com.yuo.kaguya.item.ModItems;
@@ -19,7 +19,7 @@ public class CommonProxy implements IProxy {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        Config.loadConfig();
+        KFDConfig.loadConfig();
         event.enqueueWork(NetWorkHandler::registerMessage);
         event.enqueueWork(this::registerDispenserBehaviors);
         YsmChatBubbleRegister.init();

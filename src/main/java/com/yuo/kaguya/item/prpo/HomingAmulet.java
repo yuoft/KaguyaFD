@@ -1,5 +1,6 @@
 package com.yuo.kaguya.item.prpo;
 
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.effect.ModEffects;
 import com.yuo.kaguya.item.KaguyaPrpo;
 import net.minecraft.sounds.SoundEvents;
@@ -24,7 +25,7 @@ public class HomingAmulet extends KaguyaPrpo {
         if (!player.getAbilities().instabuild)
             stack.shrink(1);
         player.playSound(SoundEvents.GENERIC_DRINK);
-        player.addEffect(new MobEffectInstance(ModEffects.homing.get(), 20 * 60, 0));
+        player.addEffect(new MobEffectInstance(ModEffects.homing.get(), 20 * KFDConfig.SERVER.aumletBuffTime.get(), 0));
         player.getCooldowns().addCooldown(this, 20);
         return InteractionResultHolder.success(stack);
     }

@@ -2,6 +2,7 @@ package com.yuo.kaguya.item.armor;
 
 import com.yuo.kaguya.client.model.MarisaHatModel;
 import com.yuo.kaguya.Kaguya;
+import com.yuo.kaguya.config.KFDConfig;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.world.entity.Entity;
@@ -33,7 +34,7 @@ public class MarisaHelmet extends ArmorItem {
     @Override
     public void onArmorTick(ItemStack stack, Level level, Player player) {
         if (level.getDayTime() % 10 == 0) {
-            AABB deflate = player.getBoundingBox().deflate(5);
+            AABB deflate = player.getBoundingBox().deflate(KFDConfig.SERVER.touchDistance.get());
             for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, deflate)) {
                 entity.playerTouch(player);
             }

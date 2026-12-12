@@ -1,10 +1,12 @@
 package com.yuo.kaguya.entity.mob;
 
-import com.github.tartaricacid.touhoulittlemaid.api.entity.IMaid;
+import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.entity.danmaku.DanmakuShootHelper;
 import com.yuo.kaguya.entity.IceStatueEntity;
 import com.yuo.kaguya.item.ModItems;
 import com.yuo.kaguya.item.weapon.DanmakuDamageTypes;
+import com.yuo.kaguya.item.weapon.IceSword;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -70,17 +72,24 @@ public class Cirno extends KFDBaseMob {
                 hasTriggeredLowHealthFreeze = true; // 标记已触发
 
                 // 借用冰剑的冰冻逻辑
-                int freezeDuration = 200; // 冰冻 10 秒
-                String modelId = "";
-                if (target instanceof IMaid maid) {
-                    modelId = maid.getModelId();
+                int freezeDuration = KFDConfig.SERVER.frozenTime.get() * 20; // 冰冻 10 秒
+                // === 女仆：原地冻结，不杀死 ===
+                if (target instanceof EntityMaid maid) {
+                    if (this.level().isClientSide) {
+                        // 客户端只播放音效
+                        this.playSound(SoundEvents.GLASS_BREAK);
+                        return true;
+                    }
+                    IceSword.setMaidFrozen(maid);
+                    this.playSound(SoundEvents.GLASS_BREAK);
+                    return true;
                 }
 
                 IceStatueEntity iceStatue = IceStatueEntity.buildFrozenStatue(livingTarget, freezeDuration);
 
                 // 移除被攻击的怪物
                 if (target instanceof Player player){
-                    target.hurt(DanmakuDamageTypes.danmaku(this), Float.MAX_VALUE);
+                    player.hurt(DanmakuDamageTypes.danmaku(this), Float.MAX_VALUE);
                 }else target.remove(RemovalReason.KILLED);
 
                 // 播放碎冰音效并在原地生成冰雕

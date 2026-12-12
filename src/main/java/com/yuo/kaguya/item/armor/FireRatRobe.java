@@ -1,5 +1,6 @@
 package com.yuo.kaguya.item.armor;
 
+import com.yuo.kaguya.config.KFDConfig;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +27,7 @@ public class FireRatRobe extends ArmorItem {
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity living, LivingEntity player) {
-        living.setSecondsOnFire(10);
+        living.setSecondsOnFire(KFDConfig.SERVER.fireLivingTime.get());
         return super.hurtEnemy(stack, living, player);
     }
 }

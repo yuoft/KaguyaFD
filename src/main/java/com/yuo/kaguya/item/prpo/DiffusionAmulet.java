@@ -1,5 +1,6 @@
 package com.yuo.kaguya.item.prpo;
 
+import com.yuo.kaguya.config.KFDConfig;
 import com.yuo.kaguya.effect.ModEffects;
 import com.yuo.kaguya.item.KaguyaPrpo;
 import net.minecraft.sounds.SoundEvents;
@@ -25,7 +26,8 @@ public class DiffusionAmulet extends KaguyaPrpo {
         if (!player.getAbilities().instabuild)
             stack.shrink(1);
         player.playSound(SoundEvents.GENERIC_DRINK);
-        player.addEffect(new MobEffectInstance(ModEffects.diffusion.get(), 20 * 60, Mth.randomBetweenInclusive(level.random, 0, 4)));
+        player.addEffect(new MobEffectInstance(ModEffects.diffusion.get(), 20 * KFDConfig.SERVER.aumletBuffTime.get(),
+                Mth.randomBetweenInclusive(level.random, 0, 4)));
         player.getCooldowns().addCooldown(this, 20);
         return InteractionResultHolder.success(stack);
     }

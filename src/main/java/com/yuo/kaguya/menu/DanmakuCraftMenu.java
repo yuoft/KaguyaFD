@@ -33,7 +33,7 @@ public class DanmakuCraftMenu extends AbstractContainerMenu {
         this.addSlot(new DanmakuColorSlot(tile, 1, 88, 35));
         this.addSlot(new DanmakuPPotionSlot(tile, 2, 88, 53));
 
-        this.addSlot(new DanmakuElementSlot(tile, 3, 110, 53)); //待升级弹幕
+        this.addSlot(new DanmakuElementSlot(tile, 3, 110, 53)); //元素升级材料
         this.addSlot(new DanmakuSlot(tile, 4, 110, 17)); //待升级弹幕
         this.addSlot(new ResultSlot(player, tile, 5, 146, 35)); //输出
 
@@ -58,7 +58,7 @@ public class DanmakuCraftMenu extends AbstractContainerMenu {
             stack = slotItem.copy();
             if (slotId >= 6 && slotId < 42) {
                 if (slotItem.getItem() instanceof DanmakuShotItem){
-                    if (!this.moveItemStackTo(slotItem, 3, 4, false)) {
+                    if (!this.moveItemStackTo(slotItem, 4, 5, false)) {
                         return ItemStack.EMPTY;
                     }
                 }else if (slotItem.getItem() instanceof DyeItem){
@@ -67,6 +67,10 @@ public class DanmakuCraftMenu extends AbstractContainerMenu {
                     }
                 }else if (slotItem.getItem() == ModItems.bigPotion.get()){
                     if (!this.moveItemStackTo(slotItem, 2, 3, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                }else if (slotItem.getItem() == ModItems.thPotion.get()){
+                    if (!this.moveItemStackTo(slotItem, 0, 1, false)) {
                         return ItemStack.EMPTY;
                     }
                 }

@@ -44,6 +44,7 @@ public class MiniHakkero extends KaguyaPrpo {
                     player.playSound(SoundEvents.FIRECHARGE_USE);
                     ServerLevel serverLevel = (ServerLevel) level;
                     MinecraftServer server = serverLevel.getServer();
+                    //bug task会立即执行
                     server.tell(new TickTask(server.getTickCount() + 1, () -> delayedRepair(player, hand)));
                     return InteractionResultHolder.consume(itemstack);
                 }

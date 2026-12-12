@@ -204,7 +204,9 @@
 	"info.kaguya.sakuya_watch.start": "Time Stop!",
 	"info.kaguya.no_heal.blocked": "During the healing ban, health cannot be restored",
 	"info.kaguya.chat_bubble.trader.want": "Want %s?",
-	"info.kaguya.third_eye.mode_change": "Switch the game mode to \"Observer\" and maintain it for %s seconds",
+	"info.kaguya.third_eye.mode_change": "The game mode has been switched to \"Spectator\" for %s seconds",
+	"info.kaguya.third_eye.mode_change_end": "Game mode switching completed",
+	"info.kaguya.third_eye.mode_change_soon": "The third eye will close in %s seconds",
 
 	"info.kaguya.danmaku_shot_item.color": "Danmaku Color: ",
 	"info.kaguya.danmaku_shot_item.damage": "Danmaku Damage: %s",

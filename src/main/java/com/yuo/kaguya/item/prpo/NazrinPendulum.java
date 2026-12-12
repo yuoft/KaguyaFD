@@ -154,7 +154,7 @@ public class NazrinPendulum extends KaguyaPrpo {
 
     /** 根据配置文件重新写入颜色表（在默认表基础上覆盖 / 新增，不清空） */
     private static void refreshOreColors() {
-        List<String> current = KFDConfig.SERVER.customOreColors.get();
+        List<? extends String> current = KFDConfig.SERVER.customOreColors.get();
         if (current == null || current.isEmpty()) return;
 
         // 内容完全一致 → 跳过解析

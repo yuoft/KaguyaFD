@@ -19,13 +19,13 @@ public class ServerConfig {
     public final ForgeConfigSpec.IntValue dollWolfRate; //人偶召唤物属性倍率
     public final ForgeConfigSpec.IntValue aumletBuffTime; //灵符BUFF持续时间
     public final ForgeConfigSpec.DoubleValue danmakuBaseDamageRate; //弹幕基础伤害倍率
-    public final ForgeConfigSpec.ConfigValue<List<String>> customOreColors; //自定义矿石颜色
+    public final ForgeConfigSpec.ConfigValue<List<? extends String>> customOreColors; //自定义矿石颜色
 
     public ServerConfig(ForgeConfigSpec.Builder builder){
 
         builder.comment("Kaguya Base Config").push("general");
         this.isIce = buildBoolean(builder, "test", false, "test boolean");
-        this.frozenTime = buildInt(builder, "Frozen Time", 10, 1, 2000, "Ice sword freeze time");
+        this.frozenTime = buildInt(builder, "Frozen Time", 10, 1, 300, "Ice sword freeze time");
         this.livingMarkDistance = buildInt(builder, "Living Mark Distance", 10, 5, 32, "The range of the biological marker for Feng Cong'er's sword");
         this.oreLightDistance = buildInt(builder, "Ore Light Distance", 16, 8, 64, "Nazling Ling's pendulum mineral marking range");
         this.oreLightTime = buildInt(builder, "Ore Light Time", 20, 5, 300, "Nazling Ling's pendulum mineral marking time");
@@ -33,7 +33,7 @@ public class ServerConfig {
         this.touchDistance = buildInt(builder, "Touch Distance", 5, 2, 16, "Extra pickup distance of Marisa's hat");
         this.fireLivingTime = buildInt(builder, "Fire Living Time", 10, 2, 60, "The fur coat of the Fire Mouse ignites the biological clock");
         this.breakBlockDistance = buildInt(builder, "Break Block Distance", 2, 1, 7, "The damage range of a right-click with a magic broom is (2x+1)");
-        this.eye3ApplyTime = buildInt(builder, "Eye3 Apply Time", 10, 1, 60, "Effective time of switching to the third eye mode");
+        this.eye3ApplyTime = buildInt(builder, "Eye3 Apply Time", 20, 3, 180, "Effective time of switching to the third eye mode");
         this.dollWolfRate = buildInt(builder, "Doll Wolf Rate", 5, 1, 50, "Attribute multiplier for puppet summoned creature");
         this.aumletBuffTime = buildInt(builder, "Aumlet Buff Time", 60, 10, 300, "Spirit talisman BUFF duration");
         this.danmakuBaseDamageRate = buildDouble(builder, "Danmaku Base Damage Rate", 1, 0.1d, 100, "Bullet basic damage multiplier");
@@ -58,7 +58,7 @@ public class ServerConfig {
         return builder.comment(comment).translation(name).defineInRange(name, defaultValue, min, max);
     }
 
-    private static ForgeConfigSpec.ConfigValue<List<String>> buildConfig(ForgeConfigSpec.Builder builder, String name, String comment){
-        return builder.comment(comment).translation(name).define(name, Collections.emptyList());
+    private static ForgeConfigSpec.ConfigValue<List<? extends String>> buildConfig(ForgeConfigSpec.Builder builder, String name, String comment) {
+        return builder.comment(comment).translation(name).defineList(name, Collections.emptyList(), o -> o instanceof String);
     }
 }
